@@ -92,15 +92,13 @@ Evaluated on the held-out test set (`80` samples: `30` `NotCKD`, `50` `CKD`):
 │   └── model_metadata.json                # Hyperparameters & evaluation metrics
 ├── notebooks/
 │   └── Kidney_Disease_EDA_and_Modeling.ipynb  # EDA, training & visualization notebook
-├── OutputForProject/
-│   └── MLOutput/                          # 10 EDA & model evaluation plots
 ├── src/
 │   ├── app.py                             # Flask server & REST API
 │   ├── config.py                          # Paths, feature lists & clinical benchmarks
 │   ├── data_loader.py                     # Loading, cleaning & train/test splitting
 │   ├── model_logic.py                     # Training, persistence & inference logic
 │   └── xai_explainer.py                   # XAI explanation & eGFR calculation
-├── static/                                # CSS, JavaScript, Chart.js & chart images
+├── static/                                # CSS, JavaScript, Chart.js & evaluation plots
 ├── templates/
 │   └── index.html                         # Main web UI template
 ├── test/

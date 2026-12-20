@@ -10,7 +10,7 @@ from typing import Dict, List
 BASE_DIR: Path = Path(__file__).resolve().parent.parent
 DATA_DIR: Path = BASE_DIR / "data"
 MODELS_DIR: Path = BASE_DIR / "models"
-OUTPUT_DIR: Path = BASE_DIR / "OutputForProject" / "MLOutput"
+OUTPUT_DIR: Path = BASE_DIR / "static" / "images"
 
 # Đường dẫn bộ dữ liệu ưu tiên (DatasetForProject) và mặc định (data/)
 DATASET_FOR_PROJECT_PATH: Path = BASE_DIR / "DatasetForProject" / "MLDataset" / "kidney_disease.csv"

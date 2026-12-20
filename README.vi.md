@@ -92,15 +92,13 @@
 │   └── model_metadata.json                # Siêu tham số & kết quả đánh giá
 ├── notebooks/
 │   └── Kidney_Disease_EDA_and_Modeling.ipynb  # Notebook EDA, huấn luyện & trực quan hóa
-├── OutputForProject/
-│   └── MLOutput/                          # 10 biểu đồ phân tích & đánh giá mô hình
 ├── src/
 │   ├── app.py                             # Máy chủ Flask & REST API
 │   ├── config.py                          # Cấu hình đường dẫn, đặc trưng, ngưỡng sinh lý
 │   ├── data_loader.py                     # Nạp, làm sạch & chia tách dữ liệu
 │   ├── model_logic.py                     # Huấn luyện, lưu/nạp pipeline & dự đoán
 │   └── xai_explainer.py                   # Mô-đun giải thích XAI & tính eGFR
-├── static/                                # CSS, JavaScript, Chart.js & hình ảnh biểu đồ
+├── static/                                # CSS, JavaScript, Chart.js & biểu đồ đánh giá
 ├── templates/
 │   └── index.html                         # Giao diện web chính
 ├── test/

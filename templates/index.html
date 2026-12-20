@@ -3,1256 +3,871 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HUIT HOSPITAL — Bệnh Viện Công Thương TP.HCM | Hệ Thống Quản Lý Bệnh Viện & Chẩn Đoán Bệnh Thận (CKD)</title>
+  <title>HUIT Hospital | Sàng lọc &amp; Phân tích Nguy cơ Bệnh Thận Mãn tính (CKD)</title>
+  <link rel="icon" type="image/png" href="/static/images/huit_logo.png">
   <link rel="stylesheet" href="/static/css/style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/png" href="/static/images/huit_logo.png">
-  <!-- Thư viện biểu đồ Chart.js (Chạy offline từ thư mục static/js) -->
-  <script src="/static/js/chart.min.js"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap">
+  <script src="/static/js/chart.min.js" defer></script>
+  <script src="/static/js/app.js" defer></script>
 </head>
 <body>
-  <div class="huit-app-layout">
-    <!-- ======================================================== -->
-    <!-- SIDEBAR BÊN TRÁI (DARK NAVY THEME CHUẨN HUIT HOSPITAL)   -->
-    <!-- ======================================================== -->
-    <aside class="huit-sidebar">
-      <!-- Brand Header với Logo HUIT Tròn -->
-      <div class="sidebar-brand">
-        <div class="brand-logo-wrap">
-          <img src="/static/images/huit_logo.png" alt="HUIT Logo" class="brand-logo-img">
-        </div>
-        <div class="brand-text">
-          <h2>HUIT HOSPITAL</h2>
-          <span>Bệnh Viện Công Thương TP.HCM</span>
-        </div>
-      </div>
+  <a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
 
-      <!-- User Profile Badge: Bác sĩ Vũ Thế Quang -->
-      <div class="sidebar-user-card">
-        <div class="user-avatar">
-          <span>V</span>
-          <span class="user-online-indicator"></span>
-        </div>
-        <div class="user-info">
-          <h4>BS. Vũ Thế Quang</h4>
-          <span class="user-role-badge">Khoa Nội Thận - Lọc Máu</span>
-        </div>
-      </div>
+  <!-- Thanh điều hướng đầu trang -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-wordmark" href="#main-content">
+        <img class="brand-logo" src="/static/images/huit_logo.png" alt="Logo HUIT Hospital" width="36" height="36" fetchpriority="high">
+        <span class="brand-text-wrap">
+          <span class="brand-name">HUIT Hospital</span>
+          <span class="brand-sub">Sàng lọc bệnh thận mãn tính</span>
+        </span>
+      </a>
 
-      <!-- Navigation Menu Nghiệp Vụ Bệnh Viện -->
-      <nav class="sidebar-nav">
-        <div class="nav-section-title">QUẢN LÝ BỆNH VIỆN</div>
-        <ul class="nav-list">
-          <li class="nav-item active">
-            <a href="#overview">
-              <span class="nav-icon">📊</span>
-              <span class="nav-text">Tổng Quan & Dashboard</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="#patient-queue-section">
-              <span class="nav-icon">👥</span>
-              <span class="nav-text">Danh Sách Bệnh Nhân</span>
-              <span class="nav-badge-count">5 ca</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="#diagnosis-section">
-              <span class="nav-icon">🩺</span>
-              <span class="nav-text">Khám & AI Chẩn Đoán</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="#benchmark-comparison-section">
-              <span class="nav-icon">⚖️</span>
-              <span class="nav-text">Đối Chiếu 24 Chỉ Số Chuẩn</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="#full-dataset-section">
-              <span class="nav-icon">📂</span>
-              <span class="nav-text">Kho Dữ Liệu 400 Bệnh Án</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="#why-result-section">
-              <span class="nav-icon">🧠</span>
-              <span class="nav-text">Tại Sao Có Kết Quả Này?</span>
-            </a>
-          </li>
-        </ul>
-
-        <div class="nav-section-title">TRỰC QUAN HÓA & BIỂU ĐỒ</div>
-        <ul class="nav-list">
-          <li class="nav-item">
-            <a href="#radar-analytics-anchor">
-              <span class="nav-icon">🎯</span>
-              <span class="nav-text">Biểu Đồ Radar Sinh Hóa</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="#analytics-hub">
-              <span class="nav-icon">📉</span>
-              <span class="nav-text">So Sánh 6 Mô Hình ML</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="#analytics-hub">
-              <span class="nav-icon">🔬</span>
-              <span class="nav-text">Thư Viện ROC & PCA</span>
-            </a>
-          </li>
-        </ul>
-
-        <div class="nav-section-title">CẬN LÂM SÀNG & ĐIỀU TRỊ</div>
-        <ul class="nav-list">
-          <li class="nav-item">
-            <a href="#blood-tests">
-              <span class="nav-icon">🧪</span>
-              <span class="nav-text">Sinh Hóa Máu (11 chỉ số)</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="#urine-tests">
-              <span class="nav-icon">🧫</span>
-              <span class="nav-text">Phân Tích Nước Tiểu (7 chỉ số)</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="#medical-history">
-              <span class="nav-icon">📋</span>
-              <span class="nav-text">Tiền Sử & Triệu Chứng</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="#prescription-section">
-              <span class="nav-icon">💊</span>
-              <span class="nav-text">Đơn Thuốc & Phác Đồ</span>
-            </a>
-          </li>
-        </ul>
-
-        <div class="nav-section-title">MÁY HỌC & BÁO CÁO</div>
-        <ul class="nav-list">
-          <li class="nav-item">
-            <a href="#xai-section">
-              <span class="nav-icon">🧠</span>
-              <span class="nav-text">AI Giải Trình (Clinical XAI)</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="#metrics-report">
-              <span class="nav-icon">📈</span>
-              <span class="nav-text">Bảng Điểm 6 Thuật Toán</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="javascript:void(0)" id="sidebarBtnPrint">
-              <span class="nav-icon">🖨️</span>
-              <span class="nav-text">In Hồ Sơ & Bệnh Án</span>
-            </a>
-          </li>
-        </ul>
+      <nav class="primary-nav" id="primaryNav" aria-label="Điều hướng chính">
+        <a href="#diagnosis-section">Khám sàng lọc</a>
+        <a href="#benchmark-comparison-section">Đối chiếu 24 chỉ số</a>
+        <a href="#full-dataset-section">Kho 400 ca</a>
+        <a href="#analytics-hub">Đánh giá mô hình</a>
       </nav>
 
-      <!-- Sidebar Footer -->
-      <div class="sidebar-footer">
-        <div class="system-status-indicator">
-          <span class="status-pulse-dot"></span>
-          <span>Máy chủ AI: Trực tuyến (v2.4)</span>
+      <div class="header-controls">
+        <div class="api-status" id="apiStatus" role="status" aria-live="polite" title="Trạng thái kết nối /api/health">
+          <span class="status-dot" id="apiStatusDot" aria-hidden="true"></span>
+          <span class="status-label" id="apiStatusLabel">Đang kiểm tra API</span>
         </div>
+
+        <button type="button" class="btn-icon-text" id="themeToggleBtn" aria-pressed="false" aria-label="Chuyển sang chế độ tối">
+          <svg class="ui-icon" id="themeToggleIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span class="control-label-desktop" id="themeToggleLabel">Chế độ tối</span>
+        </button>
+
+        <button type="button" class="btn-icon-text btn-print-header" id="topbarBtnPrint" aria-label="In phiếu kết quả A4">
+          <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9V2h12v7"></path>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span class="control-label-desktop">In phiếu</span>
+        </button>
+
+        <button type="button" class="btn-mobile-menu" id="mobileMenuBtn" aria-expanded="false" aria-controls="primaryNav" aria-label="Mở menu điều hướng">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
       </div>
-    </aside>
-
-    <!-- ======================================================== -->
-    <!-- MAIN WRAPPER (HEADER + NỘI DUNG CHÍNH)                  -->
-    <!-- ======================================================== -->
-    <div class="huit-main-wrapper">
-      <!-- TOP NAVIGATION BAR (CHUẨN CỔNG HUIT) -->
-      <header class="huit-topbar">
-        <div class="topbar-address-strip">
-          <div class="address-left">
-            <img src="/static/images/huit_logo.png" alt="HUIT Mini Logo" class="topbar-mini-logo">
-            <span><strong>Bệnh Viện Đại Học Công Thương TP. Hồ Chí Minh (HUIT Hospital)</strong> &bull; 140 Lê Trọng Tấn, P. Tây Thạnh, Q. Tân Phú, TP.HCM &bull; Cấp cứu: (028) 3816 1673 &bull; info@huit.edu.vn</span>
-          </div>
-          <div class="topbar-quick-links">
-            <a href="https://huit.edu.vn" target="_blank">Cổng HUIT</a>
-            <a href="#patient-queue-section">Tiếp Nhận BN</a>
-            <a href="#benchmark-comparison-section">Đối Chiếu Chuẩn</a>
-            <a href="#analytics-hub">Trung Tâm Biểu Đồ</a>
-          </div>
-        </div>
-
-        <div class="topbar-search-strip">
-          <div class="search-input-box">
-            <span class="search-icon">🔍</span>
-            <input type="text" placeholder="Tìm nhanh bệnh nhân (Mã BN, Họ tên, BHYT, Chỉ số SC, Hemo)..." id="globalSearch">
-            <span class="shortcut-key">Ctrl K</span>
-          </div>
-
-          <div class="topbar-user-actions">
-            <button class="action-circle-btn" id="themeToggleBtn" title="Chuyển chế độ sáng/tối">🌙</button>
-            <div class="action-role-pill">
-              <span class="status-dot-green"></span>
-              <span>BS. Vũ Thế Quang (Đang trực)</span>
-            </div>
-            <button class="btn-topbar-print" id="topbarBtnPrint" title="In phiếu kết quả khám">
-              <span>🖨️</span> In Phiếu Khám
-            </button>
-          </div>
-        </div>
-      </header>
-
-      <!-- MAIN PAGE CONTENT -->
-      <main class="huit-content-area" id="overview">
-        <!-- BREADCRUMB & HEADER -->
-        <div class="page-header-row">
-          <div class="header-titles">
-            <div class="header-pills">
-              <span class="pill-blue-solid">HỆ THỐNG QUẢN LÝ BỆNH VIỆN (HIS)</span>
-              <span class="pill-blue-outline">HỖ TRỢ CHẨN ĐOÁN LÂM SÀNG BỆNH THẬN (CDSS - KDIGO 2024)</span>
-              <span class="pill-cyan-badge">⚖️ ĐỐI CHIẾU KHOẢNG CHUẨN SINH LÝ</span>
-            </div>
-            <h1 class="main-page-title">Bảng Điều Khiển Khám Bệnh & Chẩn Đoán Bệnh Thận Mãn Tính</h1>
-            <p class="main-page-desc">
-              Quản lý danh sách tiếp nhận bệnh nhân, tự động tính toán mức lọc cầu thận eGFR (MDRD), đối chiếu 24 chỉ số lâm sàng với khoảng chuẩn sinh lý người khỏe mạnh và dự báo nguy cơ bằng Trí tuệ Nhân tạo (Machine Learning Recall 98.0%).
-            </p>
-          </div>
-
-          <div class="header-action-buttons">
-            <button type="button" class="btn-huit-outline" id="btnOpenPrint">
-              <span>🖨️</span> In Bệnh Án Điện Tử
-            </button>
-            <button type="button" class="btn-huit-primary" id="btnFillSampleTop">
-              <span>⚡</span> Nạp Ca Mẫu Nguy Cơ Cao
-            </button>
-          </div>
-        </div>
-
-        <!-- 4 THẺ KPI METRIC CARDS (THIẾT KẾ GIỐNG BẢNG ĐIỂM HUIT PHOTO) -->
-        <div class="kpi-cards-grid">
-          <!-- Card 1: Xác Suất Nguy Cơ CKD -->
-          <div class="kpi-card" id="kpiCardRisk">
-            <div class="kpi-title">XÁC SUẤT NGUY CƠ CKD</div>
-            <div class="kpi-value-row">
-              <span class="kpi-large-num" id="kpiProbVal">0,0%</span>
-            </div>
-            <div class="kpi-subtitle" id="kpiProbSub">Thang đo mô hình Ensemble Random Forest</div>
-          </div>
-
-          <!-- Card 2: Mức Lọc Cầu Thận eGFR -->
-          <div class="kpi-card">
-            <div class="kpi-title">MỨC LỌC CẦU THẬN (eGFR)</div>
-            <div class="kpi-value-row">
-              <span class="kpi-large-num" id="kpiEgfrVal">--</span>
-              <span class="kpi-unit">/ 120 mL/phút</span>
-            </div>
-            <div class="kpi-subtitle" id="kpiEgfrSub">Đo lường chức năng lọc cầu thận theo MDRD</div>
-          </div>
-
-          <!-- Card 3: Xếp Loại Nguy Cơ / Tổng Ca Tiếp Nhận -->
-          <div class="kpi-card">
-            <div class="kpi-title">XẾP LOẠI LÂM SÀNG</div>
-            <div class="kpi-value-row">
-              <span class="kpi-large-num-text text-normal" id="kpiRankVal">Chờ Khám</span>
-            </div>
-            <div class="kpi-subtitle">Quy chế chẩn đoán HUIT Hospital (KDIGO)</div>
-          </div>
-
-          <!-- Card 4: Tình Trạng Tiếp Nhận / Hoạt Động Khoa -->
-          <div class="kpi-card">
-            <div class="kpi-title">TÌNH TRẠNG KHOA NỘI THẬN</div>
-            <div class="kpi-badge-wrap">
-              <span class="status-badge-pill pill-neutral" id="kpiStatusPill">✓ TIẾP NHẬN 5 BN</span>
-            </div>
-            <div class="kpi-subtitle">Công suất giường: 38/45 giường (84.4%)</div>
-          </div>
-        </div>
-
-        <!-- INFO NOTICE BANNER (MATCHING THE INFO BOX IN USER PHOTO) -->
-        <div class="huit-info-banner">
-          <div class="info-icon">ℹ️</div>
-          <div class="info-text">
-            <strong>Quy chuẩn chẩn đoán & phân tầng nguy cơ Bệnh Viện HUIT:</strong> Dự báo tổng hợp dựa trên 24 thuộc tính lâm sàng kết hợp mô hình Ensemble Random Forest (Độ nhạy Recall 98.0%). Tam giác vàng chỉ số tiên lượng: Creatinine huyết thanh (sc) + Hemoglobin (hemo) + Albumin nước tiểu (al). Phân độ suy thận theo eGFR (MDRD): G1 (&ge;90: Bình thường), G2 (60-89: Tổn thương nhẹ), G3 (30-59: Suy giảm vừa), G4 (15-29: Suy thận nặng), G5 (&lt;15: Suy thận mạn giai đoạn cuối / Chỉ định lọc máu chu kỳ).
-          </div>
-        </div>
-
-        <!-- ======================================================== -->
-        <!-- MỤC 1: BẢNG QUẢN LÝ TIẾP NHẬN BỆNH NHÂN TRONG NGÀY       -->
-        <!-- ======================================================== -->
-        <div class="patient-directory-card" id="patient-queue-section">
-          <div class="card-section-header">
-            <div class="header-icon-title">
-              <span class="section-icon">👥</span>
-              <div>
-                <h3>Danh Sách Tiếp Nhận Bệnh Nhân Trong Ngày — Khoa Nội Thận</h3>
-                <p>Chọn bệnh nhân từ danh sách tiếp nhận để nạp tự động thông tin hành chính, 24 chỉ số lâm sàng & đối chiếu chuẩn</p>
-              </div>
-            </div>
-            <div class="patient-filter-actions">
-              <div class="search-patient-inline">
-                <input type="text" id="patientFilterInput" placeholder="Tìm theo tên BN / Mã hồ sơ...">
-              </div>
-              <button type="button" class="btn-refresh-patients" id="btnRefreshPatients" title="Tải lại danh sách">🔄 Làm Mới</button>
-            </div>
-          </div>
-
-          <div class="table-responsive">
-            <table class="patient-queue-table" id="patientQueueTable">
-              <thead>
-                <tr>
-                  <th>MÃ BN (MRN)</th>
-                  <th>HỌ VÀ TÊN</th>
-                  <th>TUỔI / GIỚI</th>
-                  <th>SỐ THẺ BHYT</th>
-                  <th>PHÒNG / GIƯỜNG</th>
-                  <th>TRIỆU CHỨNG BAN ĐẦU</th>
-                  <th>MỨC LỌC eGFR</th>
-                  <th>TRẠNG THÁI</th>
-                  <th>THAO TÁC</th>
-                </tr>
-              </thead>
-              <tbody id="patientQueueTableBody">
-                <!-- Sẽ được render tự động qua JavaScript từ danh sách bệnh nhân mẫu -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- ======================================================== -->
-        <!-- MỤC 2: HỒ SƠ HÀNH CHÍNH & KHÁM LÂM SÀNG 24 CHỈ SỐ       -->
-        <!-- ======================================================== -->
-        <div class="workspace-grid" id="diagnosis-section">
-          <!-- CỘT TRÁI: FORM NHẬP LIỆU & HÀNH CHÍNH -->
-          <div class="form-container-card">
-            <!-- Thông tin hành chính bệnh nhân đang khám -->
-            <div class="patient-admin-header-card">
-              <div class="admin-header-top">
-                <div class="admin-badge-pill">
-                  <span>HỒ SƠ BỆNH ÁN ĐIỆN TỬ (EMR)</span>
-                </div>
-                <div class="admin-mrn">
-                  <span>Mã BN:</span> <strong id="displayPatientMRN">BN-2026-0841</strong>
-                </div>
-              </div>
-              <div class="admin-fields-grid">
-                <div class="admin-field">
-                  <label>Họ và Tên:</label>
-                  <input type="text" id="patientName" value="Trần Văn Hùng" placeholder="Họ và tên bệnh nhân">
-                </div>
-                <div class="admin-field">
-                  <label>Giới Tính:</label>
-                  <select id="patientGender">
-                    <option value="male" selected>Nam</option>
-                    <option value="female">Nữ</option>
-                  </select>
-                </div>
-                <div class="admin-field">
-                  <label>Số Thẻ BHYT:</label>
-                  <input type="text" id="patientBHYT" value="GD 4 79 0123456789" placeholder="Số BHYT">
-                </div>
-                <div class="admin-field">
-                  <label>Phòng / Giường:</label>
-                  <input type="text" id="patientBed" value="Phòng 302 - Giường 05" placeholder="Phòng/Giường">
-                </div>
-                <div class="admin-field">
-                  <label>Địa Chỉ / SĐT:</label>
-                  <input type="text" id="patientContact" value="Tân Phú, TP.HCM &bull; 0918.xxx.789" placeholder="Địa chỉ/SĐT">
-                </div>
-                <div class="admin-field">
-                  <label>Bác Sĩ Phụ Trách:</label>
-                  <input type="text" id="patientDoctor" value="BS. Vũ Thế Quang" readonly>
-                </div>
-              </div>
-            </div>
-
-            <div class="card-section-header" style="margin-top: 18px;">
-              <div class="header-icon-title">
-                <span class="section-icon">📝</span>
-                <div>
-                  <h3>24 Chỉ Số Cận Lâm Sàng & Xét Nghiệm</h3>
-                  <p>Nhập số liệu xét nghiệm máu, nước tiểu (kèm khoảng chuẩn sinh lý bình thường)</p>
-                </div>
-              </div>
-              <div class="quick-sample-buttons">
-                <button type="button" class="btn-small-sample sample-ckd" id="btnFillSampleQuick">Ca Bệnh CKD Nặng</button>
-                <button type="button" class="btn-small-sample sample-healthy" id="btnFillHealthyQuick">Ca Khỏe Mạnh (Not CKD)</button>
-              </div>
-            </div>
-
-            <form id="ckdForm">
-              <!-- NHÓM 1: 11 CHỈ SỐ SINH HÓA MÁU -->
-              <div class="form-subgroup" id="blood-tests">
-                <h4 class="subgroup-title">
-                  <span class="badge-num">1</span> 11 Chỉ Số Sinh Hóa Máu & Huyết Học
-                </h4>
-                <div class="fields-grid">
-                  <div class="field-item">
-                    <label for="age">Tuổi (age - năm):</label>
-                    <input type="number" id="age" name="age" value="62" min="1" max="120" required>
-                    <span class="field-ref-hint">Chuẩn: 18 - 60 tuổi</span>
-                  </div>
-                  <div class="field-item">
-                    <label for="bp">Huyết áp (bp - mmHg):</label>
-                    <input type="number" id="bp" name="bp" value="85" min="40" max="250" required>
-                    <span class="field-ref-hint">Chuẩn: 60 - 80 mmHg</span>
-                  </div>
-                  <div class="field-item highlight-field">
-                    <label for="sc">Creatinine máu (sc - mg/dL): <span class="gold-star">★ Chỉ số vàng</span></label>
-                    <input type="number" id="sc" name="sc" step="0.1" value="3.2" min="0.1" max="80.0" required>
-                    <span class="field-ref-hint hint-gold">Chuẩn: 0.6 - 1.2 mg/dL</span>
-                  </div>
-                  <div class="field-item">
-                    <label for="bu">Urê máu (bu - mg/dL):</label>
-                    <input type="number" id="bu" name="bu" step="0.1" value="58.0" min="1.0" max="400.0" required>
-                    <span class="field-ref-hint">Chuẩn: 10.0 - 45.0 mg/dL</span>
-                  </div>
-                  <div class="field-item">
-                    <label for="bgr">Đường huyết đói (bgr - mg/dL):</label>
-                    <input type="number" id="bgr" name="bgr" step="0.1" value="155.0" min="20.0" max="500.0">
-                    <span class="field-ref-hint">Chuẩn: 70.0 - 110.0 mg/dL</span>
-                  </div>
-                  <div class="field-item highlight-field">
-                    <label for="hemo">Huyết sắc tố (hemo - g/dL): <span class="gold-star">★ Chỉ số vàng</span></label>
-                    <input type="number" id="hemo" name="hemo" step="0.1" value="9.5" min="1.0" max="25.0" required>
-                    <span class="field-ref-hint hint-gold">Chuẩn: 12.0 - 16.5 g/dL</span>
-                  </div>
-                  <div class="field-item">
-                    <label for="pcv">Dung tích hồng cầu (pcv - %):</label>
-                    <input type="number" id="pcv" name="pcv" value="30" min="5" max="65">
-                    <span class="field-ref-hint">Chuẩn: 36.0 - 48.0 %</span>
-                  </div>
-                  <div class="field-item">
-                    <label for="sod">Natri máu (sod - mEq/L):</label>
-                    <input type="number" id="sod" name="sod" step="0.1" value="135.0" min="50.0" max="180.0">
-                    <span class="field-ref-hint">Chuẩn: 135.0 - 145.0 mEq/L</span>
-                  </div>
-                  <div class="field-item">
-                    <label for="pot">Kali máu (pot - mEq/L):</label>
-                    <input type="number" id="pot" name="pot" step="0.1" value="4.8" min="1.0" max="50.0">
-                    <span class="field-ref-hint">Chuẩn: 3.5 - 5.0 mEq/L</span>
-                  </div>
-                  <div class="field-item">
-                    <label for="wc">Bạch cầu (wc - cells/μL):</label>
-                    <input type="number" id="wc" name="wc" value="9200" min="1000" max="30000">
-                    <span class="field-ref-hint">Chuẩn: 4,000 - 10,000 cells/μL</span>
-                  </div>
-                  <div class="field-item">
-                    <label for="rc">Hồng cầu (rc - triệu/μL):</label>
-                    <input type="number" id="rc" name="rc" step="0.1" value="3.4" min="1.0" max="10.0">
-                    <span class="field-ref-hint">Chuẩn: 4.2 - 5.8 tr/μL</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- NHÓM 2: 7 CHỈ SỐ NƯỚC TIỂU -->
-              <div class="form-subgroup" id="urine-tests">
-                <h4 class="subgroup-title">
-                  <span class="badge-num">2</span> 7 Chỉ Số Phân Tích Nước Tiểu
-                </h4>
-                <div class="fields-grid">
-                  <div class="field-item">
-                    <label for="sg">Tỷ trọng nước tiểu (sg):</label>
-                    <select id="sg" name="sg">
-                      <option value="1.010" selected>1.010 (Cô đặc kém)</option>
-                      <option value="1.005">1.005</option>
-                      <option value="1.015">1.015</option>
-                      <option value="1.020">1.020 (Bình thường)</option>
-                      <option value="1.025">1.025</option>
-                    </select>
-                    <span class="field-ref-hint">Chuẩn: 1.015 - 1.025</span>
-                  </div>
-                  <div class="field-item highlight-field">
-                    <label for="al">Albumin niệu (al): <span class="gold-star">★ Chỉ số vàng</span></label>
-                    <select id="al" name="al">
-                      <option value="3.0" selected>3.0 (+++ Tổn thương nặng)</option>
-                      <option value="0.0">0.0 (Âm tính / Bình thường)</option>
-                      <option value="1.0">1.0 (+)</option>
-                      <option value="2.0">2.0 (++)</option>
-                      <option value="4.0">4.0 (++++)</option>
-                      <option value="5.0">5.0 (+++++)</option>
-                    </select>
-                    <span class="field-ref-hint hint-gold">Chuẩn: 0.0 (Âm tính)</span>
-                  </div>
-                  <div class="field-item">
-                    <label for="su">Đường niệu (su):</label>
-                    <select id="su" name="su">
-                      <option value="1.0" selected>1.0 (+)</option>
-                      <option value="0.0">0.0 (Âm tính)</option>
-                      <option value="2.0">2.0</option>
-                      <option value="3.0">3.0</option>
-                      <option value="4.0">4.0</option>
-                      <option value="5.0">5.0</option>
-                    </select>
-                    <span class="field-ref-hint">Chuẩn: 0.0 (Âm tính)</span>
-                  </div>
-                  <div class="field-item">
-                    <label for="rbc">Hồng cầu niệu (rbc):</label>
-                    <select id="rbc" name="rbc">
-                      <option value="abnormal" selected>Bất thường (abnormal)</option>
-                      <option value="normal">Bình thường (normal)</option>
-                    </select>
-                    <span class="field-ref-hint">Chuẩn: normal (Âm tính)</span>
-                  </div>
-                  <div class="field-item">
-                    <label for="pc">Tế bào mủ (pc):</label>
-                    <select id="pc" name="pc">
-                      <option value="abnormal" selected>Bất thường (abnormal)</option>
-                      <option value="normal">Bình thường (normal)</option>
-                    </select>
-                    <span class="field-ref-hint">Chuẩn: normal (Âm tính)</span>
-                  </div>
-                  <div class="field-item">
-                    <label for="pcc">Đám tế bào mủ (pcc):</label>
-                    <select id="pcc" name="pcc">
-                      <option value="notpresent" selected>Không có (notpresent)</option>
-                      <option value="present">Có đám mủ (present)</option>
-                    </select>
-                    <span class="field-ref-hint">Chuẩn: notpresent (Không có)</span>
-                  </div>
-                  <div class="field-item">
-                    <label for="ba">Vi khuẩn niệu (ba):</label>
-                    <select id="ba" name="ba">
-                      <option value="notpresent" selected>Không có vi khuẩn (notpresent)</option>
-                      <option value="present">Có vi khuẩn (present)</option>
-                    </select>
-                    <span class="field-ref-hint">Chuẩn: notpresent (Không có)</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- NHÓM 3: 6 THUỘC TÍNH TIỀN SỬ BỆNH & TRIỆU CHỨNG -->
-              <div class="form-subgroup" id="medical-history">
-                <h4 class="subgroup-title">
-                  <span class="badge-num">3</span> 6 Tiền Sử Bệnh Lý & Triệu Chứng Thực Thể
-                </h4>
-                <div class="fields-grid">
-                  <div class="field-item">
-                    <label for="htn">Tăng huyết áp (htn):</label>
-                    <select id="htn" name="htn">
-                      <option value="yes" selected>Có tiền sử tăng HA (yes)</option>
-                      <option value="no">Không (no)</option>
-                    </select>
-                    <span class="field-ref-hint">Chuẩn: no (Không)</span>
-                  </div>
-                  <div class="field-item">
-                    <label for="dm">Đái tháo đường (dm):</label>
-                    <select id="dm" name="dm">
-                      <option value="yes" selected>Có đái tháo đường (yes)</option>
-                      <option value="no">Không (no)</option>
-                    </select>
-                    <span class="field-ref-hint">Chuẩn: no (Không)</span>
-                  </div>
-                  <div class="field-item">
-                    <label for="cad">Bệnh mạch vành tim (cad):</label>
-                    <select id="cad" name="cad">
-                      <option value="no" selected>Không (no)</option>
-                      <option value="yes">Có bệnh mạch vành (yes)</option>
-                    </select>
-                    <span class="field-ref-hint">Chuẩn: no (Không)</span>
-                  </div>
-                  <div class="field-item">
-                    <label for="appet">Cảm giác thèm ăn (appet):</label>
-                    <select id="appet" name="appet">
-                      <option value="poor" selected>Chán ăn / Kém (poor)</option>
-                      <option value="good">Ăn ngon miệng (good)</option>
-                    </select>
-                    <span class="field-ref-hint">Chuẩn: good (Ngon miệng)</span>
-                  </div>
-                  <div class="field-item">
-                    <label for="pe">Phù mu bàn chân (pe):</label>
-                    <select id="pe" name="pe">
-                      <option value="yes" selected>Có phù nề (yes)</option>
-                      <option value="no">Không phù (no)</option>
-                    </select>
-                    <span class="field-ref-hint">Chuẩn: no (Không phù)</span>
-                  </div>
-                  <div class="field-item">
-                    <label for="ane">Hội chứng thiếu máu (ane):</label>
-                    <select id="ane" name="ane">
-                      <option value="yes" selected>Có thiếu máu (yes)</option>
-                      <option value="no">Không (no)</option>
-                    </select>
-                    <span class="field-ref-hint">Chuẩn: no (Không thiếu máu)</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- ACTIONS BUTTONS -->
-              <div class="form-actions-row">
-                <button type="submit" class="btn-submit-diagnosis" id="btnSubmit">
-                  <span>⚡</span> TIẾN HÀNH PHÂN TÍCH & CHẨN ĐOÁN (AI DIAGNOSIS)
-                </button>
-                <button type="reset" class="btn-reset-form" id="btnReset">
-                  <span>↺</span> Làm Mới Dữ Liệu
-                </button>
-              </div>
-            </form>
-          </div>
-
-          <!-- CỘT PHẢI: KẾT QUẢ CHẨN ĐOÁN & AI GIẢI TRÌNH & BIỂU ĐỒ RADAR -->
-          <div class="result-container-card" id="xai-section">
-            <div class="card-section-header">
-              <div class="header-icon-title">
-                <span class="section-icon">🩺</span>
-                <div>
-                  <h3>Kết Quả Chẩn Đoán & AI Giải Trình Lâm Sàng</h3>
-                  <p>Phân tích mức độ rủi ro theo thời gian thực (Inference API)</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Trạng thái chờ -->
-            <div id="emptyResultBox" class="empty-result-state">
-              <div class="hospital-stethoscope-icon">🩺</div>
-              <h4>Hệ Thống Chờ Dữ Liệu Khám Bệnh</h4>
-              <p>Bác sĩ có thể chọn 1 bệnh nhân từ danh sách tiếp nhận phía trên hoặc điền các chỉ số rồi bấm <strong>"Tiến Hành Phân Tích & Chẩn Đoán"</strong> để hệ thống suy luận và vẽ biểu đồ.</p>
-            </div>
-
-            <!-- Khối kết quả khi đã có dữ liệu -->
-            <div id="activeResultBox" class="active-result-box hidden">
-              <!-- Result Status Header -->
-              <div id="mainResultBanner" class="result-banner banner-danger">
-                <div class="banner-icon-col" id="bannerIcon">⚠️</div>
-                <div class="banner-text-col">
-                  <span class="banner-sub">KẾT LUẬN HỘI CHẨN LÂM SÀNG:</span>
-                  <h2 id="bannerDiagnosisTitle">BỆNH THẬN MÃN TÍNH (CKD)</h2>
-                </div>
-              </div>
-
-              <!-- ======================================================== -->
-              <!-- 🌟 BẮT MẮT: BỘ ĐÔI BIỂU ĐỒ ĐỒNG HỒ GAUGE & RADAR SINH HÓA -->
-              <!-- ======================================================== -->
-              <div class="result-visual-charts-row" id="radar-analytics-anchor">
-                <!-- Đồng hồ đo nguy cơ Gauge Chart -->
-                <div class="visual-chart-card gauge-subcard">
-                  <div class="chart-header-compact">
-                    <span class="chart-dot dot-red"></span>
-                    <h5>ĐỒNG HỒ ĐO NGUY CƠ CKD</h5>
-                  </div>
-                  <div class="gauge-chart-wrapper">
-                    <canvas id="riskGaugeCanvas"></canvas>
-                    <div class="gauge-center-label">
-                      <span class="gauge-pct-num" id="gaugePctText">89.2%</span>
-                      <span class="gauge-status-badge" id="gaugeStatusText">Nguy Cơ Cao</span>
-                    </div>
-                  </div>
-                  <div class="gauge-footer-note">
-                    <span>Mô hình: Ensemble Random Forest</span>
-                  </div>
-                </div>
-
-                <!-- Biểu đồ Radar đa chiều sinh hóa -->
-                <div class="visual-chart-card radar-subcard">
-                  <div class="chart-header-compact">
-                    <span class="chart-dot dot-blue"></span>
-                    <h5>RADAR TAM GIÁC VÀNG & SINH HÓA</h5>
-                  </div>
-                  <div class="radar-chart-wrapper">
-                    <canvas id="biomarkerRadarCanvas"></canvas>
-                  </div>
-                  <div class="radar-legend-strip">
-                    <span class="legend-chip chip-patient">● Bệnh nhân</span>
-                    <span class="legend-chip chip-normal">● Chuẩn an toàn</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Clinical Recommendation Card -->
-              <div class="recommendation-card">
-                <div class="rec-header">
-                  <span class="rec-icon">📋</span>
-                  <strong>Khuyến Nghị Xử Trí Y Tế Cấp Khoa:</strong>
-                </div>
-                <p id="recommendationBody" class="rec-body">
-                  Cần chuyển tuyến bác sĩ chuyên khoa thận - tiết niệu ngay lập tức để làm xét nghiệm sinh thiết/chức năng thận chuyên sâu.
-                </p>
-              </div>
-
-              <!-- ======================================================== -->
-              <!-- 🧠 TẠI SAO CÓ KẾT QUẢ NÀY? (CLINICAL XAI REASONING)      -->
-              <!-- ======================================================== -->
-              <div class="xai-explain-widget" id="why-result-section">
-                <div class="xai-widget-header">
-                  <div class="xai-widget-title">
-                    <span>🧠</span> TẠI SAO MÔ HÌNH DỰ ĐOÁN KẾT QUẢ NHƯ VẬY? (CLINICAL XAI)
-                  </div>
-                  <span class="xai-standard-pill">KDIGO 2024 & MDRD Clinical Engine</span>
-                </div>
-
-                <!-- 1. Luận điểm tóm tắt của mô hình AI -->
-                <div class="xai-headline-box" id="xaiHeadlineBox">
-                  <span class="xai-headline-icon">💡</span>
-                  <div class="xai-headline-content">
-                    <strong>Kết Luận Hội Chẩn AI:</strong>
-                    <p id="xaiHeadlineText">Đang phân tích dữ liệu...</p>
-                  </div>
-                </div>
-
-                <!-- 2. Biểu đồ thanh đo trọng số tác động của từng chỉ số (Feature Impact) -->
-                <div class="xai-impact-block">
-                  <div class="xai-sub-title">
-                    <span>📊</span> Trọng Số Đóng Góp Của Từng Chỉ Số Lâm Sàng (Feature Impact Weights)
-                  </div>
-                  <p class="xai-sub-desc">Thanh đỏ thể hiện yếu tố đẩy xác suất về phía Bệnh Thận (Risk Factors); thanh xanh thể hiện yếu tố bảo vệ / an toàn (Protective Factors):</p>
-                  <div class="xai-impact-bars-container" id="xaiImpactBarsContainer">
-                    <!-- Được sinh tự động bởi JavaScript -->
-                  </div>
-                </div>
-
-                <!-- 3. Quy trình suy luận lâm sàng 3 cấp độ theo KDIGO -->
-                <div class="kdigo-decision-pathway-card">
-                  <div class="xai-sub-title">
-                    <span>⚖️</span> Quy Trình Suy Luận Lâm Sàng 3 Trụ Cột (KDIGO Diagnostic Pathway)
-                  </div>
-                  <div class="kdigo-pillars-grid">
-                    <div class="kdigo-pillar-item" id="pillarGlomerular">
-                      <div class="pillar-icon">🔬</div>
-                      <h6>1. Màng Lọc Cầu Thận</h6>
-                      <div class="pillar-status" id="pillarGlomerularStatus">Đang kiểm tra...</div>
-                      <p>Khảo sát Albumin niệu (al) & Hồng cầu niệu (rbc) xác định tổn thương mao mạch thận thực thể.</p>
-                    </div>
-
-                    <div class="kdigo-pillar-item" id="pillarFiltration">
-                      <div class="pillar-icon">💧</div>
-                      <h6>2. Tốc Độ Lọc Cầu Thận (eGFR)</h6>
-                      <div class="pillar-status" id="pillarFiltrationStatus">Đang kiểm tra...</div>
-                      <p>Đánh giá nồng độ Creatinine (sc) & phân độ suy thận G1 - G5 theo phương trình chuẩn MDRD.</p>
-                    </div>
-
-                    <div class="kdigo-pillar-item" id="pillarSystemic">
-                      <div class="pillar-icon">🫀</div>
-                      <h6>3. Biến Chứng Toàn Thân</h6>
-                      <div class="pillar-status" id="pillarSystemicStatus">Đang kiểm tra...</div>
-                      <p>Đánh giá hội chứng thiếu máu do thận (hemo, ane), ứ trệ dịch (pe) và tăng huyết áp (htn).</p>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- 4. Chi tiết từng bước tính mức lọc cầu thận eGFR MDRD -->
-                <div class="mdrd-formula-card">
-                  <div class="xai-sub-title">
-                    <span>📐</span> Công Thức Toán Học Tính Mức Lọc Cầu Thận eGFR (Phương trình MDRD)
-                  </div>
-                  <div class="formula-math-display">
-                    <code>eGFR = 175 × (Serum Creatinine)<sup>-1.154</sup> × (Tuổi)<sup>-0.203</sup> × (0.742 nếu là Nữ)</code>
-                  </div>
-                  <ul class="mdrd-steps-list" id="mdrdStepsList">
-                    <!-- Các bước thế số được sinh tự động -->
-                  </ul>
-                </div>
-
-                <!-- 5. Danh sách luận chứng y khoa chứng cứ -->
-                <div class="xai-factors-block">
-                  <div class="xai-sub-title">
-                    <span>🩺</span> Chi Tiết Các Bằng Chứng Bệnh Học Y Khoa Được Mô Hình Ghi Nhận:
-                  </div>
-                  <ul class="xai-factors-list" id="xaiFactorsList">
-                    <!-- Được render tự động qua JS -->
-                  </ul>
-                </div>
-              </div>
-
-              <!-- ======================================================== -->
-              <!-- ĐƠN THUỐC & PHÁC ĐỒ ĐIỀU TRỊ KHUYẾN NGHỊ (PRESCRIPTION)  -->
-              <!-- ======================================================== -->
-              <div class="prescription-panel-card" id="prescription-section">
-                <div class="rx-header">
-                  <div class="rx-badge">💊 ĐƠN THUỐC & PHÁC ĐỒ KHUYẾN NGHỊ</div>
-                  <div class="rx-code" id="rxPrescriptionCode">Mã Toa: DT-2026-HUIT-841</div>
-                </div>
-                <div class="rx-body">
-                  <p class="rx-note-intro">Phác đồ điều trị bảo tồn chức năng thận theo hướng dẫn KDIGO 2024 & Bộ Y Tế:</p>
-                  <table class="rx-meds-table">
-                    <thead>
-                      <tr>
-                        <th>Tên Thuốc & Biệt Dược</th>
-                        <th>Hàm Lượng</th>
-                        <th>Cách Dùng & Liều Lượng</th>
-                        <th>Mục Đích Điều Trị</th>
-                      </tr>
-                    </thead>
-                    <tbody id="rxMedsList">
-                      <!-- Rendered by JS based on diagnosis -->
-                    </tbody>
-                  </table>
-
-                  <div class="rx-dietary-instructions">
-                    <h5>🥗 Lời Dặn Bác Sĩ & Chế Độ Dinh Dưỡng:</h5>
-                    <ul id="rxDietAdviceList">
-                      <li><strong>Chế độ giảm đạm:</strong> Ăn 0.6 - 0.8 g đạm/kg thể trọng/ngày (ưu tiên đạm sinh học cao từ trứng, sữa, cá nạc).</li>
-                      <li><strong>Hạn chế muối natri:</strong> Ăn nhạt hoàn toàn, dưới 2.0g muối/ngày; tuyệt đối không dùng mắm, khô, đồ hộp.</li>
-                      <li><strong>Kiểm soát lượng dịch vào:</strong> Lượng nước uống = Lượng nước tiểu 24h + 500 mL nước bay hơi qua da.</li>
-                      <li><strong>Hạn chế thực phẩm giàu Kali & Photpho:</strong> Kiêng chuối tiêu, đu đủ, nho khô, đậu đỗ, nội tạng động vật.</li>
-                      <li><strong>Tái khám:</strong> Định kỳ 2 tuần/lần hoặc đến bệnh viện ngay nếu có triệu chứng khó thở, phù tăng hoặc tiểu ít.</li>
-                    </ul>
-                  </div>
-
-                  <div class="rx-footer-actions">
-                    <button type="button" class="btn-print-rx" onclick="window.print()">
-                      <span>🖨️</span> In Toa Thuốc & Bệnh Án Này
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- ======================================================== -->
-        <!-- ⚖️ MỤC 3: BẢNG ĐỐI CHIẾU 24 CHỈ SỐ VS KHOẢNG CHUẨN      -->
-        <!-- ======================================================== -->
-        <div class="benchmark-comparison-card" id="benchmark-comparison-section">
-          <div class="benchmark-card-header">
-            <div class="header-icon-title">
-              <span class="section-icon">⚖️</span>
-              <div>
-                <div class="benchmark-pill-tag">CLINICAL NORMAL BENCHMARKS & DEVIATION ANALYSIS</div>
-                <h3>Bảng Đối Chiếu 24 Chỉ Số Xét Nghiệm Với Khoảng Chuẩn Người Bình Thường</h3>
-                <p>So sánh từng chỉ số đầu vào của bệnh nhân với khoảng tham chiếu sinh lý chuẩn theo tiêu chuẩn KDIGO & Bộ Y Tế</p>
-              </div>
-            </div>
-
-            <!-- Filter Buttons & Summary Badges -->
-            <div class="benchmark-actions-wrap">
-              <div class="benchmark-stats-strip">
-                <span class="stat-badge stat-normal" id="statNormalBadge">✓ 14/24 Đạt Chuẩn</span>
-                <span class="stat-badge stat-abnormal" id="statAbnormalBadge">⚠️ 10/24 Lệch Chuẩn</span>
-              </div>
-              <div class="benchmark-filter-tabs">
-                <button type="button" class="btn-bench-filter active" data-benchfilter="all">Tất Cả (24 Chỉ Số)</button>
-                <button type="button" class="btn-bench-filter filter-red" data-benchfilter="abnormal">⚠️ Chỉ Số Bất Thường</button>
-                <button type="button" class="btn-bench-filter filter-green" data-benchfilter="normal">✓ Chỉ Số Đạt Chuẩn</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Interactive Benchmark Comparison Table -->
-          <div class="table-responsive">
-            <table class="benchmark-data-table" id="benchmarkDataTable">
-              <thead>
-                <tr>
-                  <th style="width: 22%;">CHỈ SỐ XÉT NGHIỆM</th>
-                  <th style="width: 14%;">GIÁ TRỊ BỆNH NHÂN</th>
-                  <th style="width: 16%;">KHOẢNG CHUẨN SINH LÝ</th>
-                  <th style="width: 12%;">ĐỘ LỆCH (%)</th>
-                  <th style="width: 16%;">THANH ĐO TRỰC QUAN (GAUGE BAR)</th>
-                  <th style="width: 10%;">TRẠNG THÁI</th>
-                  <th style="width: 10%;">ĐÁNH GIÁ</th>
-                </tr>
-              </thead>
-              <tbody id="benchmarkTableBody">
-                <!-- Sẽ được JavaScript tự động tạo và cập nhật theo thời gian thực -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- ======================================================== -->
-        <!-- 📂 MỤC 4: KHO DỮ LIỆU GỐC 400 CA BỆNH ÁN & CHỌN MẪU PHÂN TÍCH -->
-        <!-- ======================================================== -->
-        <div class="dataset-explorer-card" id="full-dataset-section">
-          <div class="card-section-header">
-            <div class="header-icon-title">
-              <span class="section-icon">📂</span>
-              <div>
-                <div class="benchmark-pill-tag">DATASET EXPLORER — BỘ MÔN KHOA HỌC DỮ LIỆU HUIT</div>
-                <h3>Kho Dữ Liệu Gốc 400 Ca Bệnh Án & Chọn Mẫu Phân Tích Thực Nghiệm</h3>
-                <p>Xem toàn bộ dữ liệu 400 bệnh nhân dưới dạng bảng tương tác. Nhấp <strong>"⚡ Chọn Phân Tích"</strong> tại bất kỳ dòng nào để nạp dữ liệu và kiểm chứng lý do mô hình dự đoán!</p>
-              </div>
-            </div>
-
-            <!-- Summary Chips -->
-            <div class="dataset-stats-strip">
-              <span class="stat-badge stat-all" id="dsTotalBadge">📊 400 Mẫu Dữ Liệu</span>
-              <span class="stat-badge stat-abnormal" id="dsCkdBadge">⚠️ 250 Ca Bệnh Thận (62.5%)</span>
-              <span class="stat-badge stat-normal" id="dsNotckdBadge">✓ 150 Ca Khỏe Mạnh (37.5%)</span>
-            </div>
-          </div>
-
-          <!-- Controls Bar: Filter, Search, Page Size -->
-          <div class="dataset-controls-bar">
-            <div class="dataset-filter-group">
-              <button type="button" class="btn-ds-filter active" data-dsfilter="all">Tất Cả (400)</button>
-              <button type="button" class="btn-ds-filter filter-red" data-dsfilter="ckd">⚠️ Ca Bệnh Thận (CKD - 250)</button>
-              <button type="button" class="btn-ds-filter filter-green" data-dsfilter="notckd">✓ Ca Khỏe Mạnh (Not CKD - 150)</button>
-            </div>
-
-            <div class="dataset-search-group">
-              <input type="text" id="datasetSearchInput" placeholder="🔍 Tìm theo ID, Tuổi, Huyết áp, Creatinine...">
-            </div>
-
-            <div class="dataset-pagesize-group">
-              <label for="datasetPageSizeSelect">Hiển thị:</label>
-              <select id="datasetPageSizeSelect">
-                <option value="15" selected>15 ca / trang</option>
-                <option value="30">30 ca / trang</option>
-                <option value="50">50 ca / trang</option>
-                <option value="100">100 ca / trang</option>
-                <option value="all">Tất cả 400 ca</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Full Dataset Table -->
-          <div class="table-responsive dataset-table-wrap">
-            <table class="dataset-grid-table" id="datasetGridTable">
-              <thead>
-                <tr>
-                  <th>MÃ (ID)</th>
-                  <th>TUỔI</th>
-                  <th>HUYẾT ÁP (bp)</th>
-                  <th>TỶ TRỌNG (sg)</th>
-                  <th>ĐẠM NIỆU (al)</th>
-                  <th>ĐƯỜNG NIỆU (su)</th>
-                  <th>HỒNG CẦU (rbc)</th>
-                  <th>ĐƯỜNG HUYẾT (bgr)</th>
-                  <th>URÊ MÁU (bu)</th>
-                  <th>CREATININE (sc)</th>
-                  <th>HUYẾT SẮC TỐ (hemo)</th>
-                  <th>TĂNG HA (htn)</th>
-                  <th>ĐÁI THÁO ĐƯỜNG (dm)</th>
-                  <th>PHÙ CHÂN (pe)</th>
-                  <th>THIẾU MÁU (ane)</th>
-                  <th>NHÃN THỰC TẾ</th>
-                  <th style="text-align: center;">THAO TÁC</th>
-                </tr>
-              </thead>
-              <tbody id="datasetTableBody">
-                <!-- Được render qua JavaScript -->
-              </tbody>
-            </table>
-          </div>
-
-          <!-- Pagination Controls Bar -->
-          <div class="dataset-pagination-bar">
-            <div class="pagination-info" id="datasetPaginationInfo">
-              Đang hiển thị 1 - 15 trên tổng số 400 ca bệnh án
-            </div>
-            <div class="pagination-nav-buttons">
-              <button type="button" class="btn-page-nav" id="btnDsPrevPage">◀ Trang Trước</button>
-              <span class="page-current-display" id="datasetPageCurrentDisplay">Trang 1 / 27</span>
-              <button type="button" class="btn-page-nav" id="btnDsNextPage">Trang Tiếp ▶</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- ======================================================== -->
-        <!-- 🌟 MỤC 5: TRUNG TÂM PHÂN TÍCH TRỰC QUAN & BIỂU ĐỒ AI      -->
-        <!-- ======================================================== -->
-        <div class="visual-analytics-hub-card" id="analytics-hub">
-          <div class="hub-header-row">
-            <div class="hub-title-col">
-              <div class="hub-pill-tag">✨ DATA SCIENCE & CLINICAL AI ANALYTICS</div>
-              <h3>📊 Trung Tâm Phân Tích Trực Quan & Hiệu Năng Mô Hình Học Máy</h3>
-              <p>Biểu đồ tương tác so sánh 6 thuật toán, độ quan trọng 10 đặc trưng hàng đầu và thư viện đồ thị học thuật chuyên sâu</p>
-            </div>
-            <div class="hub-tab-buttons">
-              <button type="button" class="hub-tab-btn active" data-tab="tab-models">📈 So Sánh 6 Mô Hình</button>
-              <button type="button" class="hub-tab-btn" data-tab="tab-features">🎯 Độ Quan Trọng Thuộc Tính</button>
-              <button type="button" class="hub-tab-btn" data-tab="tab-gallery">🔬 Thư Viện Đồ Thị Học Thuật</button>
-            </div>
-          </div>
-
-          <!-- TAB 1: SO SÁNH 6 MÔ HÌNH BẰNG BIỂU ĐỒ CỘT TƯƠNG TÁC -->
-          <div class="hub-tab-content active" id="tab-models">
-            <div class="model-chart-controls">
-              <span class="control-label">Chọn tiêu chí đánh giá y tế:</span>
-              <div class="control-btn-group">
-                <button type="button" class="metric-filter-btn active" data-metric="recall">Recall (Độ nhạy y tế ★)</button>
-                <button type="button" class="metric-filter-btn" data-metric="accuracy">Accuracy (Độ chính xác)</button>
-                <button type="button" class="metric-filter-btn" data-metric="f1">F1-Score</button>
-                <button type="button" class="metric-filter-btn" data-metric="roc_auc">ROC-AUC</button>
-              </div>
-            </div>
-            <div class="chart-canvas-container">
-              <canvas id="modelsComparisonCanvas"></canvas>
-            </div>
-            <div class="chart-clinical-insight">
-              <span class="insight-icon">💡</span>
-              <span><strong>Nhận định chuyên môn y tế:</strong> Trong chẩn đoán bệnh thận mãn tính, <strong>Recall (Độ nhạy)</strong> là thước đo sống còn vì phát hiện sớm giúp ngăn ngừa tử vong và suy thận giai đoạn cuối. Random Forest đạt <strong>Recall 98.00%</strong> và <strong>ROC-AUC 0.9987</strong>, vượt trội về độ ổn định tổng thể.</span>
-            </div>
-          </div>
-
-          <!-- TAB 2: ĐỘ QUAN TRỌNG CỦA THUỘC TÍNH (FEATURE IMPORTANCE) -->
-          <div class="hub-tab-content" id="tab-features">
-            <div class="features-chart-intro">
-              <span>Top 10 chỉ số xét nghiệm có trọng số tiên lượng suy thận cao nhất theo mô hình <strong>Ensemble Random Forest (Gini Importance)</strong>:</span>
-            </div>
-            <div class="chart-canvas-container" style="height: 330px;">
-              <canvas id="featureImportanceCanvas"></canvas>
-            </div>
-            <div class="chart-clinical-insight">
-              <span class="insight-icon">🌟</span>
-              <span><strong>Tam giác vàng tiên lượng:</strong> Serum Creatinine (sc: 25.4%), Hemoglobin (hemo: 21.2%) và Albumin nước tiểu (al: 18.6%) chiếm hơn <strong>65% tổng trọng số quyết định</strong> trong chẩn đoán suy thận mạn tính!</span>
-            </div>
-          </div>
-
-          <!-- TAB 3: THƯ VIỆN ĐỒ THỊ HỌC THUẬT (CLICK ĐỂ PHÓNG TO) -->
-          <div class="hub-tab-content" id="tab-gallery">
-            <div class="academic-gallery-grid">
-              <!-- Item 1: ROC Curves -->
-              <div class="gallery-card" data-img="/static/images/roc_curves.png" data-title="Đường Cong ROC 6 Thuật Toán Phân Lớp (ROC Curves)">
-                <div class="gallery-img-wrap">
-                  <img src="/static/images/roc_curves.png" alt="Đường cong ROC">
-                  <span class="zoom-hover-badge">🔍 Phóng To Xem Đồ Thị</span>
-                </div>
-                <div class="gallery-info">
-                  <h4>Đường Cong ROC & Diện Tích AUC</h4>
-                  <p>So sánh năng lực phân tách của 6 mô hình. Random Forest (AUC = 0.9987) và SVM (AUC = 0.9993) tiệm cận góc trên bên trái lý tưởng.</p>
-                </div>
-              </div>
-
-              <!-- Item 2: Confusion Matrix -->
-              <div class="gallery-card" data-img="/static/images/confusion_matrix.png" data-title="Ma Trận Nhầm Lẫn Random Forest (Confusion Matrix - 80 Mẫu Test)">
-                <div class="gallery-img-wrap">
-                  <img src="/static/images/confusion_matrix.png" alt="Confusion Matrix">
-                  <span class="zoom-hover-badge">🔍 Phóng To Xem Đồ Thị</span>
-                </div>
-                <div class="gallery-info">
-                  <h4>Ma Trận Nhầm Lẫn (Confusion Matrix)</h4>
-                  <p>Kiểm định trên 80 mẫu test độc lập: Phát hiện chính xác 49/50 ca bệnh nhân CKD (Chỉ 1 ca False Negative duy nhất, bảo đảm an toàn y tế).</p>
-                </div>
-              </div>
-
-              <!-- Item 3: PCA Variance -->
-              <div class="gallery-card" data-img="/static/images/pca_variance.png" data-title="Phân Tích Thành Phần Chính PCA (Explained Variance Ratio)">
-                <div class="gallery-img-wrap">
-                  <img src="/static/images/pca_variance.png" alt="PCA Explained Variance">
-                  <span class="zoom-hover-badge">🔍 Phóng To Xem Đồ Thị</span>
-                </div>
-                <div class="gallery-info">
-                  <h4>Phương Sai Tích Lũy PCA (&ge;95%)</h4>
-                  <p>19 thành phần chính giải thích hơn 95% phương sai dữ liệu, chứng minh không gian 24 thuộc tính có độ tương quan mạnh và thông tin cô đặc.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- ======================================================== -->
-        <!-- MỤC 5: BẢNG ĐIỂM THỰC NGHIỆM MÔ HÌNH HỌC MÁY (MATCHING PHOTO)-->
-        <!-- ======================================================== -->
-        <div class="huit-semester-table-card" id="metrics-report">
-          <div class="semester-header-strip">
-            <div class="semester-title-row">
-              <span class="cal-icon">📅</span>
-              <span class="semester-name">Bảng Điểm Đánh Giá 6 Thuật Toán Phân Lớp (CKD Test Set - 80 Mẫu)</span>
-            </div>
-            <div class="sub-semester-info">
-              <span>Mã đề tài: BT04 &bull; Học kỳ 1 (2026-2027) &bull; Bộ môn Khoa học Dữ liệu HUIT</span>
-              <span class="pill-count">6 Thuật toán thực nghiệm</span>
-            </div>
-          </div>
-
-          <div class="table-responsive">
-            <table class="huit-grade-table">
-              <thead>
-                <tr>
-                  <th>MÃ THUẬT TOÁN</th>
-                  <th>TÊN THUẬT TOÁN PHÂN LỚP</th>
-                  <th>ACCURACY</th>
-                  <th>PRECISION</th>
-                  <th>RECALL (ĐỘ NHẠY Y TẾ)</th>
-                  <th>F1-SCORE</th>
-                  <th>ROC-AUC</th>
-                  <th>KẾT QUẢ</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr class="highlight-best-row">
-                  <td><strong>ML-RF</strong></td>
-                  <td><strong>Random Forest Classifier (Ensemble)</strong> <span class="tag-gold">Mô hình lựa chọn</span></td>
-                  <td>97.50%</td>
-                  <td>98.00%</td>
-                  <td><strong class="text-green">98.00%</strong></td>
-                  <td>98.00%</td>
-                  <td>0.9987</td>
-                  <td><span class="pill-pass">XUẤT SẮC</span></td>
-                </tr>
-                <tr>
-                  <td>ML-SVM</td>
-                  <td>Support Vector Machine (RBF Kernel)</td>
-                  <td>98.75%</td>
-                  <td>100.00%</td>
-                  <td><strong class="text-green">98.00%</strong></td>
-                  <td>98.99%</td>
-                  <td>0.9993</td>
-                  <td><span class="pill-pass">ĐẠT</span></td>
-                </tr>
-                <tr>
-                  <td>ML-LR</td>
-                  <td>Logistic Regression (Ridge L2)</td>
-                  <td>97.50%</td>
-                  <td>100.00%</td>
-                  <td>96.00%</td>
-                  <td>97.96%</td>
-                  <td>0.9987</td>
-                  <td><span class="pill-pass">ĐẠT</span></td>
-                </tr>
-                <tr>
-                  <td>ML-NB</td>
-                  <td>Gaussian Naïve Bayes</td>
-                  <td>100.00%</td>
-                  <td>100.00%</td>
-                  <td>100.00%</td>
-                  <td>100.00%</td>
-                  <td>1.0000</td>
-                  <td><span class="pill-pass">ĐẠT</span></td>
-                </tr>
-                <tr>
-                  <td>ML-DT</td>
-                  <td>Decision Tree (CART Pruned)</td>
-                  <td>95.00%</td>
-                  <td>97.92%</td>
-                  <td>94.00%</td>
-                  <td>95.92%</td>
-                  <td>0.9390</td>
-                  <td><span class="pill-pass">ĐẠT</span></td>
-                </tr>
-                <tr>
-                  <td>ML-KNN</td>
-                  <td>k-Nearest Neighbors (k=5)</td>
-                  <td>92.50%</td>
-                  <td>100.00%</td>
-                  <td>88.00%</td>
-                  <td>93.62%</td>
-                  <td>0.9887</td>
-                  <td><span class="pill-sub">CẦN CẢI THIỆN</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-        </div>
-
-      </main>
     </div>
-  </div>
+  </header>
 
-  <!-- ======================================================== -->
-  <!-- LIGHTBOX MODAL PHÓNG TO HÌNH ẢNH BIỂU ĐỒ                 -->
-  <!-- ======================================================== -->
-  <div class="huit-modal-backdrop hidden" id="imageLightboxModal">
-    <div class="modal-dialog-box">
-      <div class="modal-dialog-header">
-        <h4 id="lightboxModalTitle">Chi Tiết Biểu Đồ Nghiên Cứu Y Khoa</h4>
-        <button type="button" class="modal-close-btn" id="btnCloseLightbox">&times;</button>
+  <main class="page-container" id="main-content">
+    <!-- Đầu trang biên tập: tiêu đề trực diện, không gắn dải pill trang trí -->
+    <section class="page-intro" aria-labelledby="pageTitle">
+      <div class="intro-copy">
+        <h1 id="pageTitle">Bảng sàng lọc bệnh thận mãn tính (CKD)</h1>
+        <p class="intro-desc">
+          Nhập 24 chỉ số xét nghiệm hoặc nạp trực tiếp ca mẫu từ bộ dữ liệu Kaggle/UCI (400 bệnh án) để ước tính xác suất CKD bằng mô hình Random Forest, tính mức lọc cầu thận eGFR (MDRD) và đối chiếu khoảng tham chiếu KDIGO 2024.
+        </p>
       </div>
-      <div class="modal-dialog-body">
-        <img src="" alt="Zoom Plot" id="lightboxModalImg">
+      <div class="intro-actions">
+        <button type="button" class="btn btn-primary" id="btnFillSampleTop">Nạp ca CKD mẫu</button>
+        <button type="button" class="btn btn-secondary" id="btnFillHealthyTop">Nạp ca bình thường</button>
+        <button type="button" class="btn btn-ghost" id="btnOpenPrint">In phiếu A4</button>
+      </div>
+    </section>
+
+    <!-- Dải tóm tắt chỉ số dạng bảng kẻ mảnh (không dùng 4 thẻ nổi giống nhau) -->
+    <section class="summary-ledger" aria-label="Tóm tắt kết quả hiện tại">
+      <div class="ledger-cell ledger-cell-primary">
+        <span class="ledger-label">Xác suất CKD</span>
+        <span class="ledger-value" id="kpiProbVal">--</span>
+        <span class="ledger-meta" id="kpiProbSub">Mô hình Random Forest (5-fold CV Recall 98.50%)</span>
+      </div>
+      <div class="ledger-cell">
+        <span class="ledger-label">eGFR (MDRD)</span>
+        <div class="ledger-inline">
+          <span class="ledger-value" id="kpiEgfrVal">--</span>
+          <span class="ledger-unit">mL/phút/1.73m²</span>
+        </div>
+        <span class="ledger-meta" id="kpiEgfrSub">Phân độ theo G1 đến G5</span>
+      </div>
+      <div class="ledger-cell">
+        <span class="ledger-label">Kết luận mô hình</span>
+        <span class="ledger-value ledger-value-text" id="kpiRankVal">Chưa phân tích</span>
+        <span class="ledger-meta" id="kpiStatusPill">Ngưỡng quyết định 0.50</span>
+      </div>
+      <div class="ledger-cell">
+        <span class="ledger-label">Chỉ số lệch chuẩn</span>
+        <span class="ledger-value" id="kpiDeviatedVal">-- / 24</span>
+        <span class="ledger-meta" id="kpiDeviatedSub">So với khoảng tham chiếu bình thường</span>
+      </div>
+    </section>
+
+    <p class="clinical-disclaimer">
+      <strong>Lưu ý sử dụng:</strong> Công cụ chỉ phục vụ nghiên cứu, thử nghiệm mô hình và tham khảo kỹ thuật. Kết quả không thay thế chẩn đoán hay đơn thuốc của bác sĩ chuyên khoa thận.
+    </p>
+
+    <!-- ======================================================== -->
+    <!-- BÀN LÀM VIỆC CHÍNH: NHẬP LIỆU (TRÁI) & KẾT QUẢ XAI (PHẢI) -->
+    <!-- ======================================================== -->
+    <section class="workbench-section" id="diagnosis-section" aria-label="Khu vực nhập xét nghiệm và kết quả phân tích">
+      <!-- Cột trái: ca mẫu mô phỏng + biểu mẫu 24 chỉ số -->
+      <div class="workbench-input">
+        <div class="preset-strip" id="patient-queue-section">
+          <div class="section-head-compact">
+            <h2>Ca mẫu mô phỏng</h2>
+            <span class="muted-note">5 hồ sơ minh họa để kiểm tra nhanh ngưỡng G1 đến G5</span>
+          </div>
+          <div class="preset-buttons" id="presetCasesList" role="group" aria-label="Chọn ca mẫu mô phỏng">
+            <!-- Render từ JavaScript -->
+          </div>
+        </div>
+
+        <form id="ckdForm" novalidate>
+          <!-- Thông tin phiếu (tùy chọn, dùng khi in báo cáo A4) -->
+          <fieldset class="form-group-block">
+            <legend class="group-legend">Thông tin phiếu (tùy chọn, dùng cho bản in A4)</legend>
+            <div class="fields-grid fields-grid-3">
+              <div class="field-item">
+                <label for="patientMRN">Mã hồ sơ</label>
+                <input type="text" id="patientMRN" placeholder="VD: HS-001">
+              </div>
+              <div class="field-item">
+                <label for="patientName">Họ tên (tùy chọn)</label>
+                <input type="text" id="patientName" placeholder="Để trống nếu ẩn danh">
+              </div>
+              <div class="field-item">
+                <label for="patientGender">Giới tính (hệ số MDRD)</label>
+                <select id="patientGender" name="gender">
+                  <option value="male" selected>Nam (hệ số 1.0)</option>
+                  <option value="female">Nữ (hệ số 0.742)</option>
+                </select>
+              </div>
+            </div>
+            <div class="fields-grid fields-grid-2" style="margin-top: 12px;">
+              <div class="field-item">
+                <label for="patientNote">Ghi chú mẫu xét nghiệm (tùy chọn)</label>
+                <input type="text" id="patientNote" placeholder="VD: Mẫu xét nghiệm định kỳ">
+              </div>
+              <div class="field-item">
+                <label for="patientCaseSource">Nguồn dữ liệu đang nạp</label>
+                <input type="text" id="patientCaseSource" value="Chưa nạp ca mẫu" readonly>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="form-toolbar">
+            <div>
+              <h2>24 chỉ số xét nghiệm &amp; tiền sử</h2>
+              <p class="muted-note">Ghi chú dưới mỗi ô là khoảng tham chiếu bình thường. Viền ô sẽ đánh dấu khi có kết quả đối chiếu.</p>
+            </div>
+            <div class="inline-actions">
+              <button type="button" class="btn btn-sm btn-secondary" id="btnFillSampleQuick">CKD nặng</button>
+              <button type="button" class="btn btn-sm btn-secondary" id="btnFillHealthyQuick">Bình thường</button>
+            </div>
+          </div>
+
+          <!-- Thông báo lỗi API hoặc kiểm tra dữ liệu (thay thế alert) -->
+          <div class="inline-alert inline-alert-error hidden" id="formErrorBanner" role="alert">
+            <div>
+              <strong id="formErrorTitle">Không thể phân tích dữ liệu</strong>
+              <p id="formErrorDetail"></p>
+            </div>
+            <button type="button" class="btn btn-sm btn-secondary" id="btnRetryPredict">Thử lại</button>
+          </div>
+
+          <!-- Nhóm 1: Sinh hóa máu -->
+          <fieldset class="form-group-block" id="blood-tests">
+            <legend class="group-legend">1. Sinh hóa máu &amp; huyết học (11 chỉ số)</legend>
+            <div class="fields-grid fields-grid-3">
+              <div class="field-item">
+                <label for="age">Tuổi (<code>age</code>, năm)</label>
+                <input type="number" id="age" name="age" value="62" min="1" max="120" required>
+                <span class="field-hint">Tham chiếu: 18 - 60</span>
+              </div>
+              <div class="field-item">
+                <label for="bp">Huyết áp tâm trương (<code>bp</code>, mmHg)</label>
+                <input type="number" id="bp" name="bp" value="85" min="40" max="250" required>
+                <span class="field-hint">Tham chiếu: 60 - 80</span>
+              </div>
+              <div class="field-item">
+                <label for="sc">Creatinine máu (<code>sc</code>, mg/dL)</label>
+                <input type="number" id="sc" name="sc" step="0.1" value="3.2" min="0.1" max="80.0" required>
+                <span class="field-hint">Tham chiếu: 0.6 - 1.2 (quan trọng)</span>
+              </div>
+              <div class="field-item">
+                <label for="bu">Urê máu (<code>bu</code>, mg/dL)</label>
+                <input type="number" id="bu" name="bu" step="0.1" value="58.0" min="1.0" max="400.0" required>
+                <span class="field-hint">Tham chiếu: 10.0 - 45.0</span>
+              </div>
+              <div class="field-item">
+                <label for="bgr">Đường huyết (<code>bgr</code>, mg/dL)</label>
+                <input type="number" id="bgr" name="bgr" step="0.1" value="155.0" min="20.0" max="500.0">
+                <span class="field-hint">Tham chiếu: 70.0 - 110.0</span>
+              </div>
+              <div class="field-item">
+                <label for="hemo">Huyết sắc tố (<code>hemo</code>, g/dL)</label>
+                <input type="number" id="hemo" name="hemo" step="0.1" value="9.5" min="1.0" max="25.0" required>
+                <span class="field-hint">Tham chiếu: 12.0 - 16.5 (quan trọng)</span>
+              </div>
+              <div class="field-item">
+                <label for="pcv">Dung tích hồng cầu (<code>pcv</code>, %)</label>
+                <input type="number" id="pcv" name="pcv" value="30" min="5" max="65">
+                <span class="field-hint">Tham chiếu: 36.0 - 48.0</span>
+              </div>
+              <div class="field-item">
+                <label for="sod">Natri máu (<code>sod</code>, mEq/L)</label>
+                <input type="number" id="sod" name="sod" step="0.1" value="135.0" min="50.0" max="180.0">
+                <span class="field-hint">Tham chiếu: 135.0 - 145.0</span>
+              </div>
+              <div class="field-item">
+                <label for="pot">Kali máu (<code>pot</code>, mEq/L)</label>
+                <input type="number" id="pot" name="pot" step="0.1" value="4.8" min="1.0" max="50.0">
+                <span class="field-hint">Tham chiếu: 3.5 - 5.0</span>
+              </div>
+              <div class="field-item">
+                <label for="wc">Bạch cầu (<code>wc</code>, cells/μL)</label>
+                <input type="number" id="wc" name="wc" value="9200" min="1000" max="30000">
+                <span class="field-hint">Tham chiếu: 4,000 - 10,000</span>
+              </div>
+              <div class="field-item">
+                <label for="rc">Hồng cầu (<code>rc</code>, triệu/μL)</label>
+                <input type="number" id="rc" name="rc" step="0.1" value="3.4" min="1.0" max="10.0">
+                <span class="field-hint">Tham chiếu: 4.2 - 5.8</span>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Nhóm 2: Nước tiểu -->
+          <fieldset class="form-group-block" id="urine-tests">
+            <legend class="group-legend">2. Phân tích nước tiểu (7 chỉ số)</legend>
+            <div class="fields-grid fields-grid-3">
+              <div class="field-item">
+                <label for="sg">Tỷ trọng (<code>sg</code>)</label>
+                <select id="sg" name="sg">
+                  <option value="1.005">1.005</option>
+                  <option value="1.010" selected>1.010 (Cô đặc kém)</option>
+                  <option value="1.015">1.015</option>
+                  <option value="1.020">1.020 (Bình thường)</option>
+                  <option value="1.025">1.025</option>
+                </select>
+                <span class="field-hint">Tham chiếu: 1.015 - 1.025</span>
+              </div>
+              <div class="field-item">
+                <label for="al">Albumin niệu (<code>al</code>)</label>
+                <select id="al" name="al">
+                  <option value="0.0">0.0 (Âm tính)</option>
+                  <option value="1.0">1.0 (+)</option>
+                  <option value="2.0">2.0 (++)</option>
+                  <option value="3.0" selected>3.0 (+++)</option>
+                  <option value="4.0">4.0 (++++)</option>
+                  <option value="5.0">5.0 (+++++)</option>
+                </select>
+                <span class="field-hint">Tham chiếu: 0.0 (quan trọng)</span>
+              </div>
+              <div class="field-item">
+                <label for="su">Đường niệu (<code>su</code>)</label>
+                <select id="su" name="su">
+                  <option value="0.0">0.0 (Âm tính)</option>
+                  <option value="1.0" selected>1.0 (+)</option>
+                  <option value="2.0">2.0 (++)</option>
+                  <option value="3.0">3.0 (+++)</option>
+                  <option value="4.0">4.0 (++++)</option>
+                  <option value="5.0">5.0 (+++++)</option>
+                </select>
+                <span class="field-hint">Tham chiếu: 0.0</span>
+              </div>
+              <div class="field-item">
+                <label for="rbc">Hồng cầu niệu (<code>rbc</code>)</label>
+                <select id="rbc" name="rbc">
+                  <option value="normal">Bình thường (normal)</option>
+                  <option value="abnormal" selected>Bất thường (abnormal)</option>
+                </select>
+                <span class="field-hint">Tham chiếu: normal</span>
+              </div>
+              <div class="field-item">
+                <label for="pc">Tế bào mủ (<code>pc</code>)</label>
+                <select id="pc" name="pc">
+                  <option value="normal">Bình thường (normal)</option>
+                  <option value="abnormal" selected>Bất thường (abnormal)</option>
+                </select>
+                <span class="field-hint">Tham chiếu: normal</span>
+              </div>
+              <div class="field-item">
+                <label for="pcc">Đám tế bào mủ (<code>pcc</code>)</label>
+                <select id="pcc" name="pcc">
+                  <option value="notpresent" selected>Không có (notpresent)</option>
+                  <option value="present">Có (present)</option>
+                </select>
+                <span class="field-hint">Tham chiếu: notpresent</span>
+              </div>
+              <div class="field-item">
+                <label for="ba">Vi khuẩn niệu (<code>ba</code>)</label>
+                <select id="ba" name="ba">
+                  <option value="notpresent" selected>Không có (notpresent)</option>
+                  <option value="present">Có (present)</option>
+                </select>
+                <span class="field-hint">Tham chiếu: notpresent</span>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Nhóm 3: Tiền sử & triệu chứng -->
+          <fieldset class="form-group-block" id="medical-history">
+            <legend class="group-legend">3. Tiền sử bệnh &amp; triệu chứng (6 chỉ số)</legend>
+            <div class="fields-grid fields-grid-3">
+              <div class="field-item">
+                <label for="htn">Tăng huyết áp (<code>htn</code>)</label>
+                <select id="htn" name="htn">
+                  <option value="no">Không (no)</option>
+                  <option value="yes" selected>Có (yes)</option>
+                </select>
+                <span class="field-hint">Tham chiếu: no</span>
+              </div>
+              <div class="field-item">
+                <label for="dm">Đái tháo đường (<code>dm</code>)</label>
+                <select id="dm" name="dm">
+                  <option value="no">Không (no)</option>
+                  <option value="yes" selected>Có (yes)</option>
+                </select>
+                <span class="field-hint">Tham chiếu: no</span>
+              </div>
+              <div class="field-item">
+                <label for="cad">Bệnh mạch vành (<code>cad</code>)</label>
+                <select id="cad" name="cad">
+                  <option value="no" selected>Không (no)</option>
+                  <option value="yes">Có (yes)</option>
+                </select>
+                <span class="field-hint">Tham chiếu: no</span>
+              </div>
+              <div class="field-item">
+                <label for="appet">Cảm giác thèm ăn (<code>appet</code>)</label>
+                <select id="appet" name="appet">
+                  <option value="good">Tốt (good)</option>
+                  <option value="poor" selected>Kém (poor)</option>
+                </select>
+                <span class="field-hint">Tham chiếu: good</span>
+              </div>
+              <div class="field-item">
+                <label for="pe">Phù chân (<code>pe</code>)</label>
+                <select id="pe" name="pe">
+                  <option value="no">Không (no)</option>
+                  <option value="yes" selected>Có (yes)</option>
+                </select>
+                <span class="field-hint">Tham chiếu: no</span>
+              </div>
+              <div class="field-item">
+                <label for="ane">Thiếu máu (<code>ane</code>)</label>
+                <select id="ane" name="ane">
+                  <option value="no">Không (no)</option>
+                  <option value="yes" selected>Có (yes)</option>
+                </select>
+                <span class="field-hint">Tham chiếu: no</span>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="form-actions-row">
+            <button type="submit" class="btn btn-primary btn-lg" id="btnSubmit">Phân tích 24 chỉ số</button>
+            <button type="reset" class="btn btn-secondary btn-lg" id="btnReset">Đặt lại biểu mẫu</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Cột phải: Kết quả chẩn đoán, biểu đồ Gauge/Radar & giải trình XAI -->
+      <aside class="workbench-output" id="xai-section" aria-label="Kết quả phân tích và giải trình">
+        <div class="output-panel">
+          <div id="emptyResultBox" class="empty-state">
+            <h2>Chưa có kết quả phân tích</h2>
+            <p>Chọn một ca mẫu phía trên, một dòng trong kho dữ liệu 400 ca, hoặc bấm <strong>Phân tích 24 chỉ số</strong> để xem xác suất CKD, biểu đồ radar và giải trình từng yếu tố.</p>
+          </div>
+
+          <div id="loadingResultBox" class="empty-state hidden" role="status" aria-live="polite">
+            <h2>Đang chạy mô hình...</h2>
+            <p>Đang gửi 24 chỉ số đến <code>/api/predict</code> để suy luận xác suất và tính toán eGFR (MDRD).</p>
+          </div>
+
+          <div id="activeResultBox" class="active-result hidden">
+            <div id="mainResultBanner" class="verdict-block verdict-risk">
+              <span class="verdict-kicker" id="verdictKicker">Kết quả sàng lọc</span>
+              <h2 id="bannerDiagnosisTitle">Bệnh thận mãn tính (CKD)</h2>
+              <p id="recommendationBody" class="verdict-note"></p>
+            </div>
+
+            <div class="charts-pair" id="radar-analytics-anchor">
+              <div class="chart-cell">
+                <h3 class="chart-title">Xác suất mắc CKD từ Random Forest</h3>
+                <div class="gauge-wrap">
+                  <canvas id="riskGaugeCanvas" aria-label="Biểu đồ bán nguyệt hiển thị xác suất mắc CKD"></canvas>
+                  <div class="gauge-readout">
+                    <span class="gauge-pct" id="gaugePctText">--</span>
+                    <span class="gauge-label" id="gaugeStatusText">Chờ dữ liệu</span>
+                  </div>
+                </div>
+              </div>
+              <div class="chart-cell">
+                <h3 class="chart-title">6 chỉ số chính so với mức chuẩn</h3>
+                <div class="radar-wrap">
+                  <canvas id="biomarkerRadarCanvas" aria-label="Biểu đồ radar so sánh 6 chỉ số sinh hóa với ngưỡng tham chiếu"></canvas>
+                </div>
+                <div class="chart-legend-inline">
+                  <span class="legend-item"><span class="legend-swatch swatch-patient" id="patientRadarSwatch"></span>Hồ sơ đang xét</span>
+                  <span class="legend-item"><span class="legend-swatch swatch-normal"></span>Ngưỡng an toàn</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Giải trình XAI -->
+            <div class="xai-section-block" id="why-result-section">
+              <h3>Giải trình kết quả (XAI)</h3>
+              <p class="xai-headline" id="xaiHeadlineText"></p>
+
+              <div class="xai-subsection">
+                <h4>Tác động của các yếu tố chính</h4>
+                <p class="muted-note">Đánh dấu rõ bằng nhãn chữ: yếu tố đẩy nguy cơ CKD (Rủi ro) hoặc giữ an toàn (Bảo vệ).</p>
+                <div class="impact-list" id="xaiImpactBarsContainer"></div>
+              </div>
+
+              <div class="xai-subsection">
+                <h4>Đối chiếu 3 trụ cột KDIGO</h4>
+                <div class="pillar-list">
+                  <div class="pillar-row">
+                    <div>
+                      <strong>1. Màng lọc cầu thận</strong>
+                      <p>Albumin niệu (<code>al</code>) và hồng cầu niệu (<code>rbc</code>).</p>
+                    </div>
+                    <span class="status-tag" id="pillarGlomerularStatus">--</span>
+                  </div>
+                  <div class="pillar-row">
+                    <div>
+                      <strong>2. Tốc độ lọc eGFR</strong>
+                      <p>Creatinine máu (<code>sc</code>) theo công thức MDRD.</p>
+                    </div>
+                    <span class="status-tag" id="pillarFiltrationStatus">--</span>
+                  </div>
+                  <div class="pillar-row">
+                    <div>
+                      <strong>3. Biến chứng toàn thân</strong>
+                      <p>Tăng huyết áp, đái tháo đường, phù và thiếu máu.</p>
+                    </div>
+                    <span class="status-tag" id="pillarSystemicStatus">--</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="xai-subsection">
+                <h4>Các bước tính eGFR (phương trình MDRD)</h4>
+                <div class="formula-box">
+                  <code>eGFR = 175 × (sc)<sup>-1.154</sup> × (tuổi)<sup>-0.203</sup> × (0.742 nếu là Nữ)</code>
+                </div>
+                <ol class="mdrd-steps" id="mdrdStepsList"></ol>
+              </div>
+
+              <div class="xai-subsection">
+                <h4>Bằng chứng lâm sàng ghi nhận</h4>
+                <ul class="rationale-list" id="xaiFactorsList"></ul>
+              </div>
+            </div>
+
+            <!-- Gợi ý theo dõi / tham khảo -->
+            <div class="xai-section-block" id="prescription-section">
+              <div class="rx-title-row">
+                <h3>Gợi ý theo dõi &amp; phác đồ tham khảo (KDIGO 2024)</h3>
+                <span class="mono-meta" id="rxPrescriptionCode"></span>
+              </div>
+              <p class="muted-note">Chỉ mang tính minh họa kỹ thuật, không phải đơn thuốc điều trị chính thức.</p>
+              <div class="table-scroll">
+                <table class="data-table data-table-compact">
+                  <thead>
+                    <tr>
+                      <th>Nhóm / Thuốc tham khảo</th>
+                      <th>Hàm lượng</th>
+                      <th>Cách dùng minh họa</th>
+                      <th>Mục đích</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rxMedsList"></tbody>
+                </table>
+              </div>
+              <ul class="diet-list" id="rxDietAdviceList">
+                <li><strong>Đạm:</strong> Tham khảo mức 0.6 đến 0.8 g/kg/ngày nếu có suy giảm chức năng lọc.</li>
+                <li><strong>Natri:</strong> Hạn chế muối dưới 2.0 g/ngày, tránh thực phẩm đóng hộp.</li>
+                <li><strong>Dịch vào:</strong> Theo dõi lượng nước uống theo hướng dẫn bác sĩ điều trị.</li>
+                <li><strong>Kali và Photpho:</strong> Cân đối khi chỉ số kali máu tăng vượt ngưỡng 5.0 mEq/L.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- BẢNG ĐỐI CHIẾU 24 CHỈ SỐ VỚI KHOẢNG THAM CHIẾU           -->
+    <!-- ======================================================== -->
+    <section class="section-band" id="benchmark-comparison-section" aria-labelledby="benchHeading">
+      <div class="section-head-row">
+        <div>
+          <h2 id="benchHeading">Đối chiếu 24 chỉ số với khoảng tham chiếu bình thường</h2>
+          <p class="muted-note">Hiển thị độ lệch phần trăm và vị trí của giá trị hiện tại trên thanh tham chiếu (theo KDIGO 2024).</p>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Lọc bảng đối chiếu chỉ số">
+          <button type="button" class="btn-filter active" data-benchfilter="all" aria-pressed="true" id="benchFilterAll">Tất cả (24)</button>
+          <button type="button" class="btn-filter" data-benchfilter="abnormal" aria-pressed="false" id="statAbnormalBadge">Lệch chuẩn (--)</button>
+          <button type="button" class="btn-filter" data-benchfilter="normal" aria-pressed="false" id="statNormalBadge">Đạt chuẩn (--)</button>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="data-table" id="benchmarkDataTable">
+          <thead>
+            <tr>
+              <th>Chỉ số</th>
+              <th>Giá trị đang xét</th>
+              <th>Khoảng chuẩn</th>
+              <th class="col-num">Độ lệch</th>
+              <th>Vị trí trên thang chuẩn</th>
+              <th>Trạng thái</th>
+              <th>Ghi chú sinh lý</th>
+            </tr>
+          </thead>
+          <tbody id="benchmarkTableBody">
+            <tr>
+              <td colspan="7" class="table-empty-cell">Chưa có dữ liệu đối chiếu. Hãy chạy phân tích 24 chỉ số để tạo bảng.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- KHO DỮ LIỆU GỐC 400 BỆNH ÁN (DATASET EXPLORER)           -->
+    <!-- ======================================================== -->
+    <section class="section-band" id="full-dataset-section" aria-labelledby="datasetHeading">
+      <div class="section-head-row">
+        <div>
+          <h2 id="datasetHeading">Kho dữ liệu gốc (400 bệnh án Kaggle/UCI)</h2>
+          <p class="muted-note">Tìm kiếm, lọc nhãn thực tế và chọn bất kỳ dòng nào để nạp vào biểu mẫu chẩn đoán phía trên.</p>
+        </div>
+        <div class="dataset-summary-inline" id="datasetSummaryInline">
+          <span id="dsTotalBadge">Tổng: 400</span>
+          <span aria-hidden="true">/</span>
+          <span id="dsCkdBadge">CKD: 250 (62.5%)</span>
+          <span aria-hidden="true">/</span>
+          <span id="dsNotckdBadge">Not CKD: 150 (37.5%)</span>
+        </div>
+      </div>
+
+      <div class="dataset-toolbar">
+        <div class="filter-bar" role="group" aria-label="Lọc theo nhãn thực tế">
+          <button type="button" class="btn-filter active" data-dsfilter="all" aria-pressed="true">Tất cả</button>
+          <button type="button" class="btn-filter" data-dsfilter="ckd" aria-pressed="false">CKD</button>
+          <button type="button" class="btn-filter" data-dsfilter="notckd" aria-pressed="false">Not CKD</button>
+        </div>
+
+        <div class="search-field">
+          <label for="datasetSearchInput" class="sr-only">Tìm trong kho dữ liệu theo ID, tuổi, huyết áp hoặc creatinine</label>
+          <input type="search" id="datasetSearchInput" placeholder="Tìm theo ID, tuổi, huyết áp, creatinine...">
+        </div>
+
+        <div class="pagesize-field">
+          <label for="datasetPageSizeSelect">Hiển thị</label>
+          <select id="datasetPageSizeSelect">
+            <option value="15" selected>15 dòng</option>
+            <option value="30">30 dòng</option>
+            <option value="50">50 dòng</option>
+            <option value="100">100 dòng</option>
+            <option value="all">Tất cả 400 dòng</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-scroll table-scroll-tall">
+        <table class="data-table data-table-dense" id="datasetGridTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th class="col-num">Tuổi</th>
+              <th class="col-num">bp</th>
+              <th class="col-num">sg</th>
+              <th class="col-num">al</th>
+              <th class="col-num">su</th>
+              <th>rbc</th>
+              <th class="col-num">bgr</th>
+              <th class="col-num">bu</th>
+              <th class="col-num">sc</th>
+              <th class="col-num">hemo</th>
+              <th>htn</th>
+              <th>dm</th>
+              <th>pe</th>
+              <th>ane</th>
+              <th>Nhãn gốc</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="datasetTableBody">
+            <tr>
+              <td colspan="17" class="table-empty-cell">Đang tải dữ liệu từ <code>/api/dataset</code>...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pagination-row">
+        <span class="muted-note" id="datasetPaginationInfo">Đang chờ dữ liệu...</span>
+        <div class="pagination-controls">
+          <button type="button" class="btn btn-sm btn-secondary" id="btnDsPrevPage">Trang trước</button>
+          <span class="mono-meta" id="datasetPageCurrentDisplay">1 / 1</span>
+          <button type="button" class="btn btn-sm btn-secondary" id="btnDsNextPage">Trang tiếp</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- ĐÁNH GIÁ & SO SÁNH 6 MÔ HÌNH HỌC MÁY                     -->
+    <!-- ======================================================== -->
+    <section class="section-band" id="analytics-hub" aria-labelledby="modelsHeading">
+      <div class="section-head-row">
+        <div>
+          <h2 id="modelsHeading">Đánh giá thực nghiệm 6 mô hình (tập test 80 mẫu)</h2>
+          <p class="muted-note">Số liệu lấy trực tiếp từ <code>models/model_metadata.json</code> và pipeline <code>kidney_disease_pipeline.joblib</code>.</p>
+        </div>
+        <div class="tabs-bar" role="tablist" aria-label="Chế độ xem đánh giá mô hình">
+          <button type="button" class="tab-btn active" role="tab" id="tabBtnModels" aria-selected="true" aria-controls="tab-models" data-tab="tab-models">So sánh 6 mô hình</button>
+          <button type="button" class="tab-btn" role="tab" id="tabBtnFeatures" aria-selected="false" aria-controls="tab-features" tabindex="-1" data-tab="tab-features">Trọng số đặc trưng</button>
+          <button type="button" class="tab-btn" role="tab" id="tabBtnGallery" aria-selected="false" aria-controls="tab-gallery" tabindex="-1" data-tab="tab-gallery">Biểu đồ ROC / CM / PCA</button>
+        </div>
+      </div>
+
+      <!-- Tab 1: So sánh 6 mô hình -->
+      <div class="tab-panel active" role="tabpanel" id="tab-models" aria-labelledby="tabBtnModels">
+        <div class="filter-bar" role="group" aria-label="Chọn chỉ số đánh giá">
+          <button type="button" class="btn-filter active" data-metric="recall" aria-pressed="true">Recall (độ nhạy)</button>
+          <button type="button" class="btn-filter" data-metric="accuracy" aria-pressed="false">Accuracy</button>
+          <button type="button" class="btn-filter" data-metric="f1" aria-pressed="false">F1-Score</button>
+          <button type="button" class="btn-filter" data-metric="roc_auc" aria-pressed="false">ROC-AUC</button>
+        </div>
+        <div class="chart-stage">
+          <canvas id="modelsComparisonCanvas" aria-label="Biểu đồ cột so sánh 6 mô hình học máy theo chỉ số đã chọn"></canvas>
+        </div>
+        <p class="chart-caption">
+          Câu hỏi của biểu đồ: <em>mô hình nào hạn chế bỏ sót ca CKD (Recall cao) đồng thời ổn định khi kiểm định chéo?</em> Random Forest được chọn triển khai vì đạt 5-fold Stratified CV Recall <strong>98.50% ± 1.22%</strong>, CV ROC-AUC <strong>0.9988 ± 0.0012</strong> và hỗ trợ trích xuất trọng số đặc trưng.
+        </p>
+      </div>
+
+      <!-- Tab 2: Top 10 Feature Importance thực tế từ mô hình -->
+      <div class="tab-panel" role="tabpanel" id="tab-features" aria-labelledby="tabBtnFeatures" hidden>
+        <div class="chart-stage chart-stage-tall">
+          <canvas id="featureImportanceCanvas" aria-label="Biểu đồ cột ngang 10 đặc trưng có trọng số cao nhất trong Random Forest"></canvas>
+        </div>
+        <p class="chart-caption">
+          Trích xuất trực tiếp từ <code>kidney_disease_pipeline.joblib</code>: 5 đặc trưng dẫn đầu gồm <strong>hemo (22.45%)</strong>, <strong>pcv (20.22%)</strong>, <strong>sc (9.51%)</strong>, <strong>htn_yes (7.98%)</strong> và <strong>rc (7.75%)</strong>, chiếm tổng cộng <strong>67.91%</strong> tầm quan trọng.
+        </p>
+      </div>
+
+      <!-- Tab 3: Thư viện hình ảnh phân tích -->
+      <div class="tab-panel" role="tabpanel" id="tab-gallery" aria-labelledby="tabBtnGallery" hidden>
+        <div class="gallery-grid gallery-grid-2">
+          <article class="gallery-item">
+            <button type="button" class="gallery-thumb-btn" data-img="/static/images/roc_curves.png" data-title="Ma trận nhầm lẫn Random Forest và đường cong ROC của 6 mô hình">
+              <img src="/static/images/roc_curves.png" alt="Ma trận nhầm lẫn Random Forest (TN=29, FP=1, FN=2, TP=48) và đường cong ROC 6 mô hình" width="2084" height="809" loading="lazy">
+            </button>
+            <div class="gallery-meta">
+              <h3>Ma trận nhầm lẫn &amp; Đường cong ROC</h3>
+              <p>Random Forest đạt TP = 48, TN = 29, FP = 1, FN = 2 và ROC-AUC 0.9980 (SVM RBF: 0.9993). Bấm ảnh để phóng to.</p>
+            </div>
+          </article>
+
+          <article class="gallery-item">
+            <button type="button" class="gallery-thumb-btn" data-img="/static/images/pca_variance.png" data-title="Phân tích phương sai tích lũy PCA và trực quan 2D">
+              <img src="/static/images/pca_variance.png" alt="Biểu đồ phương sai tích lũy PCA trên 35 đặc trưng mã hóa" width="2063" height="806" loading="lazy">
+            </button>
+            <div class="gallery-meta">
+              <h3>Phương sai tích lũy &amp; không gian 2D PCA</h3>
+              <p>19 / 35 thành phần chính giữ lại 95.26% phương sai (PC1: 31.18%, PC2: 10.69%). Bấm ảnh để phóng to.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Bảng số liệu đối chiếu 6 mô hình -->
+      <div class="metrics-table-wrap" id="metrics-report">
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Thuật toán</th>
+                <th class="col-num">Accuracy</th>
+                <th class="col-num">Precision</th>
+                <th class="col-num">Recall</th>
+                <th class="col-num">F1-Score</th>
+                <th class="col-num">ROC-AUC</th>
+                <th>Ghi chú thực nghiệm</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-selected">
+                <td><strong>Random Forest</strong> <span class="tag-inline">Đang triển khai</span></td>
+                <td class="col-num">96.25%</td>
+                <td class="col-num">97.96%</td>
+                <td class="col-num">96.00%</td>
+                <td class="col-num">96.97%</td>
+                <td class="col-num">0.9980</td>
+                <td>TP 48, TN 29, FP 1, FN 2; CV Recall 98.50% ± 1.22%</td>
+              </tr>
+              <tr>
+                <td>SVM (RBF Kernel)</td>
+                <td class="col-num">98.75%</td>
+                <td class="col-num">100.00%</td>
+                <td class="col-num">98.00%</td>
+                <td class="col-num">98.99%</td>
+                <td class="col-num">0.9993</td>
+                <td>Không báo động giả (FP 0, FN 1)</td>
+              </tr>
+              <tr>
+                <td>Logistic Regression</td>
+                <td class="col-num">97.50%</td>
+                <td class="col-num">100.00%</td>
+                <td class="col-num">96.00%</td>
+                <td class="col-num">97.96%</td>
+                <td class="col-num">0.9987</td>
+                <td>Hệ số tường minh, suy luận nhanh</td>
+              </tr>
+              <tr>
+                <td>Gaussian Naïve Bayes</td>
+                <td class="col-num">100.00%</td>
+                <td class="col-num">100.00%</td>
+                <td class="col-num">100.00%</td>
+                <td class="col-num">100.00%</td>
+                <td class="col-num">1.0000</td>
+                <td>Phân tách tốt trên mẫu test nhưng giả định độc lập mạnh</td>
+              </tr>
+              <tr>
+                <td>Decision Tree (CART)</td>
+                <td class="col-num">95.00%</td>
+                <td class="col-num">97.92%</td>
+                <td class="col-num">94.00%</td>
+                <td class="col-num">95.92%</td>
+                <td class="col-num">0.9687</td>
+                <td>Dễ đọc dạng cây, bỏ sót 3 ca bệnh</td>
+              </tr>
+              <tr>
+                <td>k-NN (k = 5)</td>
+                <td class="col-num">92.50%</td>
+                <td class="col-num">100.00%</td>
+                <td class="col-num">88.00%</td>
+                <td class="col-num">93.62%</td>
+                <td class="col-num">0.9887</td>
+                <td>Ảnh hưởng bởi không gian 35 chiều</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>HUIT Hospital</strong> · Dữ liệu: Kaggle / UCI CKD Dataset (400 bản ghi, 24 đặc trưng). Chỉ dùng để tham khảo kỹ thuật, không thay thế tư vấn y khoa.</p>
+      <a href="https://github.com/SimplyTanas/CKD-Diagnosis-System" target="_blank" rel="noopener noreferrer">Mã nguồn GitHub</a>
+    </div>
+  </footer>
+
+  <!-- Hộp thoại phóng to biểu đồ (đóng bằng Escape, nút Đóng hoặc click nền) -->
+  <div class="lightbox-backdrop hidden" id="imageLightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxModalTitle">
+    <div class="lightbox-dialog">
+      <div class="lightbox-header">
+        <h2 id="lightboxModalTitle">Chi tiết biểu đồ</h2>
+        <button type="button" class="btn btn-sm btn-secondary" id="btnCloseLightbox" aria-label="Đóng hộp thoại">Đóng</button>
+      </div>
+      <div class="lightbox-body">
+        <img src="" alt="" id="lightboxModalImg">
       </div>
     </div>
   </div>
 
-  <!-- ======================================================== -->
-  <!-- PHIẾU KHÁM & BỆNH ÁN ĐIỆN TỬ DÀNH RIÊNG CHO IN ẤN PRINT -->
-  <!-- ======================================================== -->
-  <div class="printable-medical-record" id="printSection">
-    <div class="print-header">
-      <div class="print-header-left">
-        <img src="/static/images/huit_logo.png" alt="HUIT Logo" class="print-logo">
-        <div class="print-org-info">
-          <h4>BỆNH VIỆN ĐẠI HỌC CÔNG THƯƠNG TP. HỒ CHÍ MINH</h4>
-          <p>KHOA NỘI THẬN - LỌC MÁU & TIẾT NIỆU</p>
-          <small>140 Lê Trọng Tấn, P. Tây Thạnh, Q. Tân Phú, TP.HCM &bull; Hotline: (028) 3816 1673</small>
+  <!-- Bản in phiếu kết quả A4 (chỉ hiển thị khi @media print) -->
+  <div class="printable-record" id="printSection">
+    <div class="print-head">
+      <div class="print-head-brand">
+        <img class="print-logo" src="/static/images/huit_logo.png" alt="Logo HUIT Hospital" width="44" height="44">
+        <div>
+          <h2>PHIẾU TỔNG HỢP SÀNG LỌC BỆNH THẬN MÃN TÍNH (CKD)</h2>
+          <p>Tài liệu tham khảo kỹ thuật tạo bởi HUIT Hospital (mô hình Random Forest, ngưỡng KDIGO 2024)</p>
         </div>
       </div>
-      <div class="print-header-right">
-        <div class="print-barcode">||| | ||||| |||| || |||||||</div>
-        <div class="print-doc-id" id="printMrnDisplay">Mã Hồ Sơ: BN-2026-0841</div>
-        <div class="print-date" id="printDateDisplay">Ngày lập: 06/11/2026</div>
+      <div class="print-head-meta">
+        <div id="printMrnDisplay">Mã hồ sơ: --</div>
+        <div id="printDateDisplay">Ngày lập: --</div>
       </div>
     </div>
 
-    <div class="print-title-banner">
-      <h2>PHIẾU KẾT QUẢ KHÁM & HỘI CHẨN CHẨN ĐOÁN BỆNH THẬN MÃN TÍNH</h2>
-      <p>(Hệ thống Hỗ trợ Ra Quyết định Y khoa - HUIT Hospital CDSS AI)</p>
-    </div>
-
-    <!-- Thông tin hành chính bệnh nhân in -->
-    <div class="print-section-box">
-      <h5 class="print-sec-title">I. THÔNG TIN HÀNH CHÍNH BỆNH NHÂN</h5>
-      <table class="print-info-grid">
+    <div class="print-block">
+      <h3>I. Thông tin hồ sơ</h3>
+      <table class="print-table">
         <tr>
-          <td><strong>Họ và tên:</strong> <span id="printName">Trần Văn Hùng</span></td>
-          <td><strong>Năm sinh:</strong> <span id="printAge">62 tuổi (1964)</span></td>
-          <td><strong>Giới tính:</strong> <span id="printGender">Nam</span></td>
+          <td><strong>Họ tên:</strong> <span id="printName">Không cung cấp</span></td>
+          <td><strong>Tuổi:</strong> <span id="printAge">--</span></td>
+          <td><strong>Giới tính:</strong> <span id="printGender">--</span></td>
         </tr>
         <tr>
-          <td><strong>Số thẻ BHYT:</strong> <span id="printBHYT">GD 4 79 0123456789</span></td>
-          <td><strong>Phòng / Giường:</strong> <span id="printBed">Phòng 302 - Giường 05</span></td>
-          <td><strong>Bác sĩ khám:</strong> <span id="printDoctor">BS. Vũ Thế Quang</span></td>
+          <td colspan="3"><strong>Ghi chú / nguồn mẫu:</strong> <span id="printNote">--</span></td>
         </tr>
       </table>
     </div>
 
-    <!-- Kết quả xét nghiệm in -->
-    <div class="print-section-box">
-      <h5 class="print-sec-title">II. CÁC CHỈ SỐ CẬN LÂM SÀNG QUAN TRỌNG (TAM GIÁC VÀNG TIÊN LƯỢNG)</h5>
-      <table class="print-table-full">
+    <div class="print-block">
+      <h3>II. Các chỉ số sinh hóa chính</h3>
+      <table class="print-table">
         <thead>
           <tr>
-            <th>Chỉ Số</th>
-            <th>Kết Quả Xét Nghiệm</th>
-            <th>Trị Số Bình Thường</th>
-            <th>Đánh Giá Chuyên Môn</th>
+            <th>Chỉ số</th>
+            <th>Kết quả</th>
+            <th>Khoảng tham chiếu</th>
+            <th>Nhận xét</th>
           </tr>
         </thead>
-        <tbody id="printLabTableBody">
-          <!-- Populated by JS -->
-        </tbody>
+        <tbody id="printLabTableBody"></tbody>
       </table>
     </div>
 
-    <!-- Kết luận AI & Bác sĩ -->
-    <div class="print-section-box">
-      <h5 class="print-sec-title">III. KẾT LUẬN CHẨN ĐOÁN & PHÂN ĐỘ SUY THẬN (KDIGO 2024)</h5>
-      <div class="print-diag-summary" id="printDiagSummary">
-        <p><strong>Chẩn đoán xác định:</strong> Bệnh thận mãn tính (Chronic Kidney Disease - CKD) - Giai đoạn 4 (Suy thận nặng).</p>
-        <p><strong>Mức lọc cầu thận (eGFR MDRD):</strong> 21.8 mL/phút/1.73m².</p>
-        <p><strong>Xác suất nguy cơ theo AI Random Forest:</strong> 89.2%.</p>
-      </div>
+    <div class="print-block">
+      <h3>III. Kết luận mô hình &amp; phân độ eGFR</h3>
+      <div id="printDiagSummary"></div>
     </div>
 
-    <!-- Toa thuốc in -->
-    <div class="print-section-box">
-      <h5 class="print-sec-title">IV. TOA THUỐC & PHÁC ĐỒ ĐIỀU TRỊ BẢO TỒN</h5>
-      <table class="print-table-full">
+    <div class="print-block">
+      <h3>IV. Gợi ý theo dõi &amp; tham khảo</h3>
+      <table class="print-table">
         <thead>
           <tr>
             <th>STT</th>
-            <th>Tên Thuốc / Biệt Dược</th>
-            <th>Số Lượng</th>
-            <th>Cách Dùng & Liều Dùng</th>
+            <th>Tên tham khảo</th>
+            <th>Hàm lượng</th>
+            <th>Cách dùng minh họa</th>
           </tr>
         </thead>
-        <tbody id="printMedsBody">
-          <!-- Populated by JS -->
-        </tbody>
+        <tbody id="printMedsBody"></tbody>
       </table>
+      <p class="print-disclaimer">Lưu ý: Phiếu này là kết quả mô phỏng từ mô hình học máy, không có giá trị thay thế kết luận hay đơn thuốc của bác sĩ.</p>
     </div>
 
-    <!-- Chữ ký bác sĩ -->
-    <div class="print-signatures-row">
-      <div class="sig-col">
-        <p><strong>BỆNH NHÂN / THÂN NHÂN</strong></p>
-        <small>(Ký và ghi rõ họ tên)</small>
+    <div class="print-signatures">
+      <div>
+        <p><strong>Người lập phiếu</strong></p>
+        <p class="print-sig-hint">(Ký và ghi rõ họ tên)</p>
       </div>
-      <div class="sig-col">
-        <p>TP. Hồ Chí Minh, Ngày 06 Tháng 11 Năm 2026</p>
-        <p><strong>BÁC SĨ ĐIỀU TRỊ</strong></p>
-        <div class="sig-space">
-          <span class="digital-seal">HUIT HOSPITAL - ĐÃ KÝ SỐ</span>
-        </div>
-        <p><strong>BS. Vũ Thế Quang</strong></p>
-        <small>Khoa Nội Thận - Thận Nhân Tạo (HUIT Hospital)</small>
+      <div>
+        <p><strong>Bác sĩ xem xét</strong></p>
+        <p class="print-sig-hint">(Ký và ghi rõ họ tên)</p>
       </div>
     </div>
   </div>
-
-  <script src="/static/js/app.js"></script>
 </body>
 </html>
