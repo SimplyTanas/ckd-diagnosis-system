@@ -1,3 +1,6 @@
+# Private documentation
+doc/
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
@@ -9,6 +12,9 @@ venv/
 env/
 .pytest_cache/
 
+# Temp / Office lock files
+~$*
+
 # IDE files
 .vscode/
 .idea/
@@ -16,4 +22,3 @@ env/
 # OS files
 .DS_Store
 Thumbs.db
-

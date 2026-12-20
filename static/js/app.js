@@ -1,5 +1,5 @@
 /**
- * HUIT Hospital frontend controller
+ * RenalScreen frontend controller
  * Manages theme state, API health checks, 24-feature prediction form,
  * Chart.js visualizations, XAI explanations, dataset explorer, and print output.
  */
@@ -7,7 +7,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   "use strict";
 
-  const THEME_STORAGE_KEY = "huit-hospital-theme";
+  const THEME_STORAGE_KEY = "renalscreen-theme";
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // =========================================================
